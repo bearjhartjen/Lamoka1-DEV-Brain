@@ -1,63 +1,38 @@
 name: Board checks
 
-# Runs on every push and pull request, so a board change is verified on
-# GitHub instead of only on the machine that happened to commit it.
+# Why this is a file check and not a KiCad run:
+# the schematic's symbol table and the board's 3D models point into
+# ~/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE, which is not distributed. On a
+# GitHub runner those paths do not exist. Measured on Lamoka1-half: ERC
+# reports 321 violations there against 25 on the machine that has the files,
+# and tools/render_3d.py refuses to render (31 models missing). Any report
+# or render produced in CI would be wrong.
 #
-# Three checks:
-#   * ERC and DRC print their reports but do not fail. The board has known
-#     violations today (144 ERC, 43 DRC at the time of writing); once they
-#     are cleaned up, add --exit-code-violations to turn them into gates.
-#   * "Renders follow the board" fails when a .kicad_pcb changed but Images/
-#     did not. It compares file names, not pixels, so a different KiCad
-#     version on the runner cannot make it fail.
-#   * The render itself is a smoke test: it must run, but its output is not
-#     compared byte-for-byte (renderer versions differ).
-#
-# After a push to master, sync-reports regenerates ERC.rpt and DRC.rpt in
-# place and commits them if their content changed. The timestamp line KiCad
-# writes is ignored when deciding whether anything changed, so an unchanged
-# board never produces a commit. PRs cannot write back (fork tokens are
-# read-only), so on pull requests the reports are printed only.
+# What can be checked anywhere, and is what the website depends on: the
+# product page hotlinks Images/*.png and *.webp from this repo on master, so
+# every board edit must arrive together with new renders. The local
+# pre-commit hook regenerates them where the private models exist; this
+# workflow fails the push or PR when that did not happen.
 
 on:
   push:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  kicad:
-    name: KiCad checks
+  renders:
+    name: Renders follow the board
     runs-on: ubuntu-latest
-    container: ghcr.io/kicad/kicad:10.0
-    permissions:
-      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - name: Install Pillow (render_3d.py needs it)
-        run: |
-          set -euo pipefail
-          python3 -c "import PIL" 2>/dev/null || {
-            apt-get update
-            apt-get install -y --no-install-recommends python3-pil
-          }
-
-      - name: ERC (schematic, report only)
-        run: |
-          set -euo pipefail
-          kicad-cli sch erc -o /tmp/erc.rpt "HARDWARE/Kicad files/Lamoka1-DEV-board.kicad_sch"
-          head -40 /tmp/erc.rpt
-
-      - name: DRC (board, report only)
-        run: |
-          set -euo pipefail
-          kicad-cli pcb drc -o /tmp/drc.rpt "HARDWARE/Kicad files/Lamoka1-DEV-board.kicad_pcb"
-          head -40 /tmp/drc.rpt
-
-      - name: Renders follow the board
+      - name: A board edit must include new renders
         env:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
@@ -67,66 +42,13 @@ jobs:
           base="$PR_BASE"
           if [ "$EVENT" != "pull_request" ]; then base="$BEFORE"; fi
           if [ -z "$base" ] || [ -z "${base//0/}" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
-            echo "No usable base commit (first push or shallow clone); skipping."
+            echo "No usable base commit (first push or force push); skipping."
             exit 0
           fi
           pcb=$(git diff --name-only "$base"...HEAD -- '*.kicad_pcb' | wc -l)
           imgs=$(git diff --name-only "$base"...HEAD -- Images | wc -l)
           echo "Board files changed: $pcb; Images changed: $imgs"
           if [ "$pcb" -gt 0 ] && [ "$imgs" -eq 0 ]; then
-            echo "::error::A board file changed but Images/ has no new renders. Run tools/render_3d.py and commit the result."
+            echo "::error::A board file changed but Images/ has no new renders. Run python3 tools/render_3d.py and commit the result."
             exit 1
           fi
-
-      - name: Render smoke test (information only)
-        run: |
-          set -euo pipefail
-          python3 tools/render_3d.py --force
-          git --no-pager diff --stat -- Images || true
-
-  sync-reports:
-    name: Regenerate committed ERC/DRC reports
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: kicad
-    runs-on: ubuntu-latest
-    container: ghcr.io/kicad/kicad:10.0
-    permissions:
-      contents: write
-    concurrency:
-      group: board-reports-master
-      cancel-in-progress: false
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Regenerate the reports into the repo
-        run: |
-          set -euo pipefail
-          kicad-cli sch erc -o "HARDWARE/Kicad files/ERC.rpt" "HARDWARE/Kicad files/Lamoka1-DEV-board.kicad_sch"
-          kicad-cli pcb drc -o "HARDWARE/Kicad files/DRC.rpt" "HARDWARE/Kicad files/Lamoka1-DEV-board.kicad_pcb"
-
-      - name: Commit only if the content changed
-        run: |
-          set -euo pipefail
-          ERC="HARDWARE/Kicad files/ERC.rpt"
-          DRC="HARDWARE/Kicad files/DRC.rpt"
-          # Drop the lines KiCad stamps with the current time before comparing,
-          # or every run would look like a change.
-          strip() {
-            sed -E -e '/^ERC report \([0-9]{4}-/d' -e '/^\*\* Created on [0-9]{4}-/d' "$1"
-          }
-          changed=0
-          for f in "$ERC" "$DRC"; do
-            if ! diff -q <(strip "$f") <(git show "HEAD:$f" | strip -) >/dev/null 2>&1; then
-              changed=1
-            fi
-          done
-          if [ "$changed" -eq 0 ]; then
-            echo "ERC/DRC content unchanged (only timestamps would differ); nothing to commit."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$ERC" "$DRC"
-          git commit -m "Update ERC and DRC reports"
-          git push
