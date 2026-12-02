@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Gate for the board CI workflow (Lamoka1-DEV-Brain).
+
+Checks that the workflow has the jobs and steps the board needs, then runs
+the same ERC and DRC the CI job runs. The DEV board has known errors, so the
+gate fails only when a count rises above the baseline. Reports go to a temp
+folder; only reports/gate.xml (ignored) is written.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parent.parent
+WORKFLOW = ROOT / ".github" / "workflows" / "board-checks.yml"
+REPORT = ROOT / "reports" / "gate.xml"
+BOARD_DIR = ROOT / "HARDWARE" / "Kicad files"
+BOARD = "Lamoka1-DEV-board"
+ERC_BASELINE = 6
+DRC_BASELINE = 3
+
+CASES: list[tuple[str, bool, str, float]] = []
+
+
+def case(name: str, passed: bool, detail: str = "", seconds: float = 0.0) -> None:
+    CASES.append((name, passed, detail, seconds))
+
+
+def run(cmd: list[str]) -> tuple[int, str, float]:
+    started = time.monotonic()
+    try:
+        done = subprocess.run(
+            cmd, cwd=ROOT, capture_output=True, text=True, errors="replace"
+        )
+        output = (done.stdout or "") + (done.stderr or "")
+        return done.returncode, output, time.monotonic() - started
+    except OSError as error:
+        return 127, f"cannot start {cmd[0]}: {error}", time.monotonic() - started
+
+
+def check_workflow() -> None:
+    try:
+        import yaml
+    except ImportError:
+        case("the workflow check has PyYAML", False, "python3 -m pip install pyyaml")
+        return
+
+    try:
+        doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+        case("the workflow parses as YAML", True)
+    except Exception as error:  # noqa: BLE001 - the message is the result
+        case("the workflow parses as YAML", False, str(error))
+        return
+
+    if not isinstance(doc, dict):
+        case("the workflow is a mapping", False, repr(type(doc)))
+        return
+
+    jobs = doc.get("jobs") or {}
+    board = jobs.get("board") or {}
+    runs_on = board.get("runs-on") or []
+    if isinstance(runs_on, str):
+        runs_on = [runs_on]
+    case(
+        "the board job runs on the cactuslab self-hosted runner",
+        "self-hosted" in runs_on and "cactuslab" in runs_on,
+        repr(runs_on),
+    )
+
+    guard = str(board.get("if") or "")
+    case(
+        "fork pull requests stay off the self-hosted runner",
+        "pull_request.head.repo.full_name == github.repository" in guard,
+        guard,
+    )
+
+    steps = "\n".join(str(step.get("run") or "") for step in board.get("steps") or [])
+    for command, name in (
+        ("kicad-cli sch erc", "ERC"),
+        ("kicad-cli pcb drc", "DRC"),
+        ("kicad-cli sch export pdf", "the schematic render"),
+        ("tools/render_3d.py", "the 3D renders"),
+        ("generate_interactive_bom.py", "the iBOM"),
+        ("git push origin", "the artifact commit on a push"),
+        ("ERC_BASELINE", "the ERC baseline"),
+        ("DRC_BASELINE", "the DRC baseline"),
+    ):
+        case(f"the workflow runs {name}", command in steps, command)
+
+    case(
+        "a stale pull request fails instead of pushing",
+        "Generated board files are stale" in steps,
+    )
+    case(
+        "fork pull requests still get the hosted render check",
+        "fork-check" in jobs,
+    )
+
+
+def check_reports() -> None:
+    with tempfile.TemporaryDirectory(prefix="board-gate-") as tmp:
+        tmp_path = Path(tmp)
+
+        erc = tmp_path / "erc.rpt"
+        code, output, seconds = run(
+            [
+                "kicad-cli",
+                "sch",
+                "erc",
+                "--severity-all",
+                "--output",
+                str(erc),
+                str(BOARD_DIR / f"{BOARD}.kicad_sch"),
+            ]
+        )
+        text = erc.read_text(encoding="utf-8", errors="replace") if erc.is_file() else output
+        case("ERC runs", code == 0 and "ERC report" in text, output.strip()[-300:], seconds)
+        errors = [line for line in text.splitlines() if "; error" in line]
+        case(
+            "ERC has no new errors above the baseline",
+            len(errors) <= ERC_BASELINE,
+            f"{len(errors)} error(s), baseline {ERC_BASELINE}",
+        )
+
+        drc = tmp_path / "drc.rpt"
+        code, output, seconds = run(
+            [
+                "kicad-cli",
+                "pcb",
+                "drc",
+                "--severity-all",
+                "--output",
+                str(drc),
+                str(BOARD_DIR / f"{BOARD}.kicad_pcb"),
+            ]
+        )
+        text = drc.read_text(encoding="utf-8", errors="replace") if drc.is_file() else output
+        case("DRC runs", code == 0 and "Drc report" in text, output.strip()[-300:], seconds)
+        errors = [line for line in text.splitlines() if "; error" in line]
+        case(
+            "DRC has no new errors above the baseline",
+            len(errors) <= DRC_BASELINE,
+            f"{len(errors)} error(s), baseline {DRC_BASELINE}",
+        )
+        case(
+            "DRC has no unconnected items",
+            "Found 0 unconnected" in text,
+            "unconnected items found" if "Found 0 unconnected" not in text else "",
+        )
+
+
+def write_report() -> int:
+    failures = sum(1 for _, passed, _, _ in CASES if not passed)
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<testsuite name="board-ci" tests="{len(CASES)}" failures="{failures}">',
+    ]
+    for name, passed, detail, seconds in CASES:
+        lines.append(f'  <testcase name="{escape(name)}" time="{seconds:.3f}">')
+        if not passed:
+            lines.append(
+                '    <failure message="'
+                + escape(detail, {'"': "&quot;"})
+                + '"/>'
+            )
+        lines.append("  </testcase>")
+    lines.append("</testsuite>")
+
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    for name, passed, detail, _ in CASES:
+        print(("PASS  " if passed else "FAIL  ") + name + (f"  [{detail}]" if detail and not passed else ""))
+    print(f"{len(CASES) - failures} passed, {failures} failed -> {REPORT.relative_to(ROOT)}")
+    return 0 if failures == 0 else 1
+
+
+def main() -> int:
+    check_workflow()
+    check_reports()
+    return write_report()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

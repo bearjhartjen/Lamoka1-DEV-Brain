@@ -225,3 +225,6 @@ HARDWARE/Kicad files/*.kicad_mod
 HARDWARE/Kicad files/*.pretty/
 HARDWARE/Kicad files/**/*.kicad_sym
 HARDWARE/Kicad files/**/*.kicad_mod
+
+# CI gate report (beehest); never commit it
+reports/
