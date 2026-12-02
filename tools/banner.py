@@ -16,7 +16,7 @@ import re
 import pyfiglet
 from pathlib import Path
 
-LINES = ["LAMOKA1", "DEV-BRAIN"]
+LINES = ["LAMOKA1-", "DEV-BRAIN"]
 FIGLET_FONT = "poison"
 FONT_STACK = ("ui-monospace,'JetBrains Mono','SF Mono',Menlo,Consolas,"
               "'DejaVu Sans Mono',monospace")
