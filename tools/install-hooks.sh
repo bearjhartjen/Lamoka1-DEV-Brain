@@ -10,6 +10,13 @@ chmod +x .githooks/pre-commit tools/render_3d.py
 git config core.hooksPath .githooks
 echo "hooks installed: core.hooksPath=$(git config core.hooksPath)"
 
+# Fallback for tools that ignore core.hooksPath and read .git/hooks directly.
+gitdir=$(git rev-parse --absolute-git-dir)
+mkdir -p "$gitdir/hooks"
+cp .githooks/pre-commit "$gitdir/hooks/pre-commit"
+chmod +x "$gitdir/hooks/pre-commit"
+echo "fallback hook copied: $gitdir/hooks/pre-commit"
+
 # GitKraken (Flatpak) cannot see kicad-cli inside its sandbox; the hook
 # calls flatpak-spawn --host, which needs this talk permission.
 if flatpak info com.axosoft.GitKraken >/dev/null 2>&1; then

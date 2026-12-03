@@ -97,6 +97,14 @@ def check_workflow() -> None:
         "Generated board files are stale" in steps,
     )
     case(
+        "the workflow links the private 3D models before rendering",
+        "components/3dmodels" in steps,
+    )
+    case(
+        "a failed check still runs the renders",
+        "success() || failure()" in str(board.get("steps") or ""),
+    )
+    case(
         "fork pull requests still get the hosted render check",
         "fork-check" in jobs,
     )
@@ -134,6 +142,7 @@ def check_reports() -> None:
                 "pcb",
                 "drc",
                 "--severity-all",
+                "--refill-zones",
                 "--output",
                 str(drc),
                 str(BOARD_DIR / f"{BOARD}.kicad_pcb"),

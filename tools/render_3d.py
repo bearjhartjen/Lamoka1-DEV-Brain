@@ -11,7 +11,12 @@ Rule: the top view is the gate. If a fresh top-view render is visually
 identical to the committed one, nothing is written. Otherwise all three
 views are re-rendered and replaced in place.
 
-Needs: kicad-cli (KiCad 9+), python3 + Pillow. ~40 s when it renders.
+The gate always runs. A clean git checkout is not proof that the committed
+renders are current: the board can be committed without them, which is
+exactly the state a CI checkout starts from.
+
+Needs: kicad-cli (KiCad 9+), python3 + Pillow. ~15-20 s for the top-view
+check; ~40 s when all three views need re-rendering.
 """
 
 from __future__ import annotations
@@ -117,19 +122,6 @@ def changed(a: Path, b: Path) -> bool:
     return sum(strongest.histogram()[DIFF_FLOOR + 1:]) >= MIN_CHANGED
 
 
-def dirty() -> list[str]:
-    """Paths among the board + renders that differ from HEAD or are untracked."""
-    paths = [BOARD, TOP, BOTTOM, ISO]
-    proc = subprocess.run(
-        ["git", "status", "--porcelain", "--", *[str(p) for p in paths]],
-        cwd=REPO, capture_output=True, text=True,
-    )
-    if proc.returncode != 0:      # not a git checkout: don't block on it
-        return ["<no git>"]
-    return [ln for ln in proc.stdout.splitlines() if ln.strip()]
-
-
-
 def prune_orphans() -> None:
     """Delete tracked render images this script no longer produces."""
     keep = {p.name for p in (TOP, BOTTOM, ISO)}
@@ -199,11 +191,6 @@ def main() -> int:
     problems = check_readme_images()
     for ref in problems:
         sys.stderr.write(f"render_3d: README references a missing image: {ref}\n")
-
-    # Fast path: nothing staged or edited that could change the pictures.
-    if not args.force and not args.check and not dirty():
-        print("render_3d: board and renders match the last commit, nothing to do.")
-        return 1 if problems else 0
 
     missing = missing_models()
     if missing:

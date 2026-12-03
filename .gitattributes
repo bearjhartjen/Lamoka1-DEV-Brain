@@ -29,7 +29,7 @@
 # --- Firmware (the only true C++; already the Linguist default) ---
 *.ino linguist-language=C++
 
-# --- Tooling: none tracked in this repo today (no Python). ---
+# --- Tooling: the render and CI scripts under tools/ (Python). ---
 
 # --- Generated output: keep the chart on source, not exports ---
 

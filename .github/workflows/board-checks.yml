@@ -46,6 +46,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -56,6 +57,25 @@ jobs:
           command -v kicad-cli
           kicad-cli version
           python3 -c "import pcbnew, PIL; print('pcbnew', pcbnew.Version(), 'Pillow ok')"
+
+      - name: Link the private 3D models
+        run: |
+          set -euo pipefail
+          # The board refers to ${KIPRJMOD}/components/3dmodels, which is
+          # gitignored on purpose and removed by actions/checkout. The
+          # canonical copy lives in the private folder on this laptop.
+          src="$HOME/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE/Lamoka1-DEV-board/components/3dmodels"
+          fallback="$HOME/Flamingo&Cactus/Lamoka1-project/Lamoka1-DEV-Brain/HARDWARE/Kicad files/components/3dmodels"
+          dst="$BOARD_DIR/components/3dmodels"
+          if [ ! -d "$src" ]; then src="$fallback"; fi
+          if [ ! -d "$src" ]; then
+            echo "::error::3D model folder not found: $src"
+            exit 1
+          fi
+          rm -rf "$dst"
+          mkdir -p "$(dirname "$dst")"
+          ln -s "$src" "$dst"
+          echo "linked $dst -> $src"
 
       - name: ERC
         run: |
@@ -78,7 +98,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p reports
-          kicad-cli pcb drc --severity-all --output reports/drc.rpt "$BOARD_DIR/$BOARD.kicad_pcb"
+          kicad-cli pcb drc --severity-all --refill-zones --output reports/drc.rpt "$BOARD_DIR/$BOARD.kicad_pcb"
           grep -E "Found [0-9]+ (violations|unconnected)" reports/drc.rpt || true
           errors=$(grep -c '; error' reports/drc.rpt || true)
           echo "DRC errors: $errors (baseline $DRC_BASELINE)"
@@ -97,6 +117,7 @@ jobs:
           fi
 
       - name: Schematic render (only when the schematic changed)
+        if: (success() || failure()) && steps.checkout.outcome == 'success'
         run: |
           set -euo pipefail
           base=""
@@ -118,9 +139,12 @@ jobs:
           fi
 
       - name: 3D renders
+        # A failed ERC/DRC must not leave the published pictures stale.
+        if: (success() || failure()) && steps.checkout.outcome == 'success'
         run: python3 tools/render_3d.py
 
       - name: Interactive BOM
+        if: (success() || failure()) && steps.checkout.outcome == 'success'
         run: |
           set -euo pipefail
           plugin="$RUNNER_TEMP/ibom"
@@ -132,6 +156,8 @@ jobs:
             --no-browser --dest-dir BOM --name-format "$IBOM_NAME" "$BOARD_DIR/$BOARD.kicad_pcb"
 
       - name: Commit on a push, verify on a pull request
+        # Artifacts must match the pushed board even when a check failed.
+        if: (success() || failure()) && steps.checkout.outcome == 'success'
         run: |
           set -euo pipefail
           git add -- Images Build "$BOARD_DIR/BOM/$IBOM_NAME.html"

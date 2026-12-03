@@ -1,8 +1,9 @@
 #!/bin/sh
-# Regenerate the 3D renders before a commit that touches the board.
+# Regenerate the 3D renders before every commit.
 #
-# Only writes when a fresh top-view render differs from the committed one,
-# so doc/firmware commits and no-op board edits cost nothing.
+# The renderer always checks the top view and writes only when it differs.
+# It cannot trust a clean tree: after a board commit the tree is clean even
+# when the committed pictures are stale, which is the state CI starts from.
 #
 # Installed by tools/install-hooks.sh (sets core.hooksPath=.githooks).
 # Bypass once with: git commit --no-verify
