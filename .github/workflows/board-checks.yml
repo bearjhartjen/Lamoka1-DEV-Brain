@@ -147,6 +147,11 @@ jobs:
         if: (success() || failure()) && steps.checkout.outcome == 'success'
         run: |
           set -euo pipefail
+          # actions/checkout stamps every file with the checkout time. The
+          # iBOM embeds the board file's mtime as its date, so pin it to the
+          # board's last commit; otherwise the HTML changes on every run.
+          stamp=$(git log -1 --format=%cI -- "$BOARD_DIR/$BOARD.kicad_pcb")
+          touch -d "$stamp" "$BOARD_DIR/$BOARD.kicad_pcb"
           plugin="$RUNNER_TEMP/ibom"
           rm -rf "$plugin"
           git init -q "$plugin"
