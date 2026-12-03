@@ -28,7 +28,6 @@ array, so the interface would be truncated rather than merely dimmer.
 ## Source files and board references
 
 - [PIE V1.8 firmware](Portal%20Interface%20Engine/V1.8.ino)
-- [PIE V1.8 information](Portal%20Interface%20Engine/PIE-v1.8-information.md)
 - [DEV-Brain KiCad schematic](../HARDWARE/Kicad%20files/Lamoka1-DEV-board.kicad_sch)
 - [DEV-Brain PCB layout](../HARDWARE/Kicad%20files/Lamoka1-DEV-board.kicad_pcb)
 - [Interactive BOM](../HARDWARE/Kicad%20files/BOM/Lamoka1-DEV-Brain.html)
