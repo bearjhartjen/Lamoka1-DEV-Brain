@@ -217,7 +217,9 @@ Kicad files/**/*.3mf
 
 
 # Ignore all component library files (footprints, symbols, 3D models)
-HARDWARE/Kicad files/components/
+HARDWARE/Kicad files/components/*
+!HARDWARE/Kicad files/components/3dmodels/
+!HARDWARE/Kicad files/components/3dmodels/**
 HARDWARE/Kicad files/fp-lib-table
 HARDWARE/Kicad files/sym-lib-table
 HARDWARE/Kicad files/*.kicad_sym
