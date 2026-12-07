@@ -62,12 +62,14 @@ jobs:
         run: |
           set -euo pipefail
           # The board refers to ${KIPRJMOD}/components/3dmodels, which is
-          # gitignored on purpose and removed by actions/checkout. The
-          # canonical copy lives in the private folder on this laptop.
-          src="$HOME/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE/Lamoka1-DEV-board/components/3dmodels"
+          # gitignored on purpose and removed by actions/checkout. Prefer the
+          # in-repo copy; fall back to the private folder on this laptop.
+          src="$BOARD_DIR/libraries/footprints/components/3dmodels"
           fallback="$HOME/Flamingo&Cactus/Lamoka1-project/Lamoka1-DEV-Brain/HARDWARE/Kicad files/components/3dmodels"
+          fallback2="$HOME/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE/Lamoka1-DEV-board/components/3dmodels"
           dst="$BOARD_DIR/components/3dmodels"
           if [ ! -d "$src" ]; then src="$fallback"; fi
+          if [ ! -d "$src" ]; then src="$fallback2"; fi
           if [ ! -d "$src" ]; then
             echo "::error::3D model folder not found: $src"
             exit 1
