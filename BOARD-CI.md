@@ -28,7 +28,7 @@ A fork pull request never touches the laptop. Fork PRs run only the hosted `fork
 
 ## The error baseline
 
-The baseline is 6 ERC and 3 DRC errors, so CI catches regressions above those counts. The full reports are always uploaded, so the known errors stay visible. When you fix some of them, lower `ERC_BASELINE` / `DRC_BASELINE` in `.github/workflows/board-checks.yml` and `tools/ci_gate.py` to match.
+The baseline is 6 ERC and 0 DRC errors, so CI catches regressions above those counts. The full reports are always uploaded, so the known errors stay visible. When you fix some of them, lower `ERC_BASELINE` / `DRC_BASELINE` in `.github/workflows/board-checks.yml` and `tools/ci_gate.py` to match.
 
 ## Run the checks yourself
 

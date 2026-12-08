@@ -15,8 +15,8 @@ name: Board checks
 # On a push the generated files are committed back with [skip ci]. On a pull
 # request the same files are regenerated and the job fails when they differ.
 #
-# The DEV board has 6 ERC errors and 3 DRC errors today, all real and already
-# known. CI fails only when a count rises above that baseline; the full
+# The DEV board has 6 ERC errors and 0 DRC errors today (all real, already
+# known). CI fails only when a count rises above that baseline; the full
 # reports are uploaded so the known ones stay visible.
 
 on:
@@ -36,7 +36,7 @@ env:
   BOARD: Lamoka1-DEV-board
   IBOM_NAME: Lamoka1-DEV-Brain
   ERC_BASELINE: "6"
-  DRC_BASELINE: "3"
+  DRC_BASELINE: "0"
 
 jobs:
   board:

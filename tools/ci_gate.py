@@ -22,7 +22,7 @@ REPORT = ROOT / "reports" / "gate.xml"
 BOARD_DIR = ROOT / "HARDWARE" / "Kicad files"
 BOARD = "Lamoka1-DEV-board"
 ERC_BASELINE = 6
-DRC_BASELINE = 3
+DRC_BASELINE = 0
 
 CASES: list[tuple[str, bool, str, float]] = []
 
