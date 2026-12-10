@@ -1,34 +1,17 @@
 <p align="center">
-
-  <a href="https://github.com/bearjhartjen/Lamoka1-DEV-Brain">
-  
-    <picture>
-     
-     <source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-dev-brain-header-dark.svg">
-     
-     <img alt="Lamoka1-DEV-Brain" src="Images/lamoka1-dev-brain-header-light.svg" width="928">
-      
-    </picture>
-    
-  </a>
-  
+<a href="https://github.com/bearjhartjen/Lamoka1-DEV-Brain">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-dev-brain-header-dark.svg">
+<img alt="Lamoka1-DEV-Brain" src="Images/lamoka1-dev-brain-header-light.svg" width="928">
+</picture>
+</a>
 </p>
 
 <p align="center">
-
-  <img
-  
-    src="Images/lamoka1-dev-brain-render-iso.png"
-    
-    alt="Lamoka1 DEV Brain"
-    
-    width="500"
-    
-  >
-  
-  <br>
-  
+<img src="Images/lamoka1-dev-brain-render-iso.png" alt="Lamoka1 DEV Brain" width="500">
+<br>
 </p>
+
 
 
 
