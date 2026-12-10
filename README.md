@@ -1,66 +1,87 @@
 <p align="center">
+
   <a href="https://github.com/bearjhartjen/Lamoka1-DEV-Brain">
+  
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-dev-brain-header-dark.svg">
-      <img alt="Lamoka1-DEV-Brain" src="Images/lamoka1-dev-brain-header-light.svg" width="928">
+     
+     <source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-dev-brain-header-dark.svg">
+     
+     <img alt="Lamoka1-DEV-Brain" src="Images/lamoka1-dev-brain-header-light.svg" width="928">
+      
     </picture>
+    
   </a>
+  
 </p>
 
-<h1 align="center">
+<p align="center">
+
   <img
+  
     src="Images/lamoka1-dev-brain-render-iso.png"
+    
     alt="Lamoka1 DEV Brain"
+    
     width="500"
+    
   >
+  
   <br>
-</h1>
-
-<p align="center">
-  This board can now be ordered
-  <a href="https://www.pcbway.com/project/shareproject/Lamoka1_DEV_Brain_49e4fd0a.html">here</a>.
+  
 </p>
 
-<p align="center">
-  PIE versions v1.8 and below will function on this board.
-  For more information on PIE, go
-  <a href="SOFTWARE/README.md">here</a>.
-</p>
-
-<p align="center">
-  <a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/bearjhartjen/Lamoka1-DEV-Brain/master/HARDWARE/Kicad%20files/BOM/Lamoka1-DEV-Brain.html">
-    <strong>View Interactive BOM</strong>
-  </a>
-</p>
-
----
-
-## What this board is
-
-The DEV-Brain brings the Lamoka1's MCU, lights and simplicity into a 70 × 30 mm
-laminated sandwich (PCB). It carries the RP2354A microcontroller, one button,
-ten addressable RGB LEDs (D1–D10) and a USB-C port.
-
-It is a **prototype of the Lamoka1's control section**, and a product in its own
-respect. We develop the PIE firmware on it, because
-the control side is a big driver to the creativity and flexability of our products, and because it means we can
-work on the lights and the button without ever having the power stage on the
-bench, lowering risk and cost for development. 
-
-Flamingo and Cactus have paid PCBWay to manufacture and assemble the DEV-Brain.
-It has arrived and works much better than expected.
 
 
-This board was run through Tomachie to get the design checked; the link is
-[here](https://tomachie.com/r/a1f3f256-a8ca-43de-aa92-e70ef981c3c2/Lamoka1-DEV-board_report.html#design-summary).
+## Brief overview 
 
-## How to order your own 
-
-We have published the board to PCBWay's share projects platform
-[here](https://www.pcbway.com/project/shareproject/Lamoka1_DEV_Brain_49e4fd0a.html).
-There, you will be able to order the Lamoka1-DEV-Brain exactly as we did.
+The Lamoka1-DEV-Brain was created to establish a baseline of seeing what we can create. It is simply a development board, no fancy bells or whistles. We will work on improving the dev brain line to make an awesome, barebones, transparent development interface
 
 
-## Tests
 
-We were able to run the Lamoka1-DEV-Brain for 72 hours running the idle blue dot bouncing animation seen in [PIE v1.8](SOFTWARE/Portal%20Interface%20Engine/V1.8.ino). The environment was an average of 70 degrees Fahrenheit, and an average humidity of 70 percent. We stopped the test early (there were no signs of issues) because we needed to use the Lamoka1-DEV-Brain to test the HTML file creation concept for getting diagnostic data off of the Lamoka1.
+## Status 
+
+Lamoka1-DEV-Brain-R1 has been verified and even passed a [test](TESTS.md). Future dev brains will feature major/minor versioning markers on the silkscreen that correspond to Github releases
+
+
+
+## Features
+
+The biggest thing we can say about this unit is that it's built off of the RP2354A, other than that, it has a 10 pin header for GPIO access, a button for interface, ten addresable RGB LEDs, also for interface, and a USB-C port for its sole supply of power and firmware flashing/data access
+
+
+
+## Getting started
+
+We have released an [ordering guide](https://flamingoandcactus.com/lamoka1-dev-brain-order.html) if you'd like to order your own version of R1 through a streamlined process
+
+
+
+## Bill of materials
+
+To view our full list of components for the Lamoka1-DEV-Brian-R1 unit, check out our [CSV file](HARDWARE/Kicad%20files/Lamoka1-DEV-board.csv), or the [interactive BOM](https://htmlpreview.github.io/?https://raw.githubusercontent.com/bearjhartjen/Lamoka1-DEV-Brain/master/HARDWARE/Kicad%20files/BOM/Lamoka1-DEV-Brain.html)
+
+
+
+## Design files 
+
+All Kicad files are included in this repository [here](HARDWARE/Kicad%20files)
+
+
+
+## Safety 
+
+To the best of our knowledge and review, everything we explicitly release as a working unit (Lamoka1-DEV-Brain-R1 is a working unit), is free from dangerous or hazardous properties, with that being said, we do encourage users to conduct their own verification
+
+
+
+## Licensing
+
+This repository and all applicable contents are licensed under the [CERN-OHL-W-2.0 license](LICENSE-HARD) and the [GPL-3.0 license](LICENSE-SOFT)
+
+
+
+## Contact
+
+This repository is managed by Flamingo & Cactus group, an organization dedicated to providing optimal and just experiences to as many people possible. You can contact us at Flamingoncactusgroup@gmail.com, or head to our [website](https://flamingoandcactus.com/contact.html) and fill out a contact form on there. Both will end up in our inbox and will be viewed within a week
+
+

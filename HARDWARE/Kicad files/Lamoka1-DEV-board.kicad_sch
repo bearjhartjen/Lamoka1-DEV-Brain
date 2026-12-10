@@ -4494,122 +4494,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:GND"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "GND"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "GND_0_1"
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "GND_1_1"
-				(pin power_in line
-					(at 0 0 270)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-	
 		(symbol "Pads:Tomachie_TP_E"
 			(pin_names
 				(offset 1.27)
@@ -4734,7 +4618,6 @@
 			)
 			(embedded_fonts no)
 		)
-	
 		(symbol "Pads:Tomachie_TP_W"
 			(pin_names
 				(offset 1.27)
@@ -4852,6 +4735,121 @@
 						(effects
 							(font
 								(size 0.0254 0.0254)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
 							)
 						)
 					)
@@ -5617,6 +5615,16 @@
 			(type default)
 		)
 		(uuid "51237906-e084-462c-9973-e40f250ff80f")
+	)
+	(wire
+		(pts
+			(xy 26.67 66.04) (xy 21.59 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5288fad1-7218-4e22-871c-10fff865f47f")
 	)
 	(wire
 		(pts
@@ -6710,6 +6718,16 @@
 	)
 	(wire
 		(pts
+			(xy 26.67 63.5) (xy 26.67 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9569fc2-b100-4be4-9053-19d93bd8143b")
+	)
+	(wire
+		(pts
 			(xy 245.11 62.23) (xy 255.27 62.23)
 		)
 		(stroke
@@ -6768,6 +6786,46 @@
 		)
 		(uuid "006b138b-2f3a-47a9-abac-715028b90860")
 	)
+	(label "XTAL_RETURN"
+		(at 245.11 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "011d8e76-824b-4038-b330-1ee6681f5731")
+	)
+	(label "LED_D8_DOUT"
+		(at 350 272 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "02d46481-0309-484f-84d8-0c0c72fa6c31")
+	)
+	(label "LED_D6_DOUT"
+		(at 279.4 217.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0817af0e-31f2-47ca-9597-e3eace934e29")
+	)
+	(label "LED_D5_DOUT"
+		(at 279.4 194.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "08685aca-b6d7-45ba-8dea-1f2d89f21d27")
+	)
 	(label "BTN"
 		(at 172.72 52.07 0)
 		(effects
@@ -6787,6 +6845,26 @@
 			(justify left bottom)
 		)
 		(uuid "0e845b24-a310-4309-9cee-86aff60e3505")
+	)
+	(label "LED_DATA_IN"
+		(at 350 160 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "15414a18-3eac-49c2-92c6-a8f30532646a")
+	)
+	(label "GPIO1"
+		(at 320 90 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "18e4da61-e707-4351-b188-2b051b5bed0d")
 	)
 	(label "5V"
 		(at 293.37 241.3 180)
@@ -6828,6 +6906,16 @@
 		)
 		(uuid "1d560b3b-65d5-4110-bdc6-58a7a90692ee")
 	)
+	(label "GPIO8"
+		(at 320 188 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "20eb74c1-ab7d-494e-ac22-8464a03984a8")
+	)
 	(label "5V"
 		(at 67.31 30.48 0)
 		(effects
@@ -6838,6 +6926,16 @@
 		)
 		(uuid "226c817e-2346-4229-b66a-edabbe59d15b")
 	)
+	(label "XTAL_RETURN"
+		(at 350 118 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "23d63317-3597-4d9c-b02b-2126f1993a00")
+	)
 	(label "XOUT"
 		(at 109.22 115.57 180)
 		(effects
@@ -6847,6 +6945,16 @@
 			(justify right bottom)
 		)
 		(uuid "24e6c1f0-cdd5-401b-80b6-af7a0bc62d84")
+	)
+	(label "LED_D7_DOUT"
+		(at 350 258 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "252fbbcf-63ea-4cd6-8aef-9b4ec516458d")
 	)
 	(label "SHIELD_GND_TYPE_C"
 		(at 34.29 73.66 180)
@@ -6878,6 +6986,26 @@
 		)
 		(uuid "29a1ff94-9110-4015-8e91-c59ca8ea1442")
 	)
+	(label "USB_CC1"
+		(at 350 34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2e06f93f-b922-49af-9872-d78322438bcf")
+	)
+	(label "BTN"
+		(at 320 230 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "334d1355-2375-4935-a94e-2f7f013d768a")
+	)
 	(label "GPIO10"
 		(at 186.69 172.72 0)
 		(effects
@@ -6897,6 +7025,26 @@
 			(justify left bottom)
 		)
 		(uuid "34c79cab-30b0-4028-9b7f-dd69d9fcd8e0")
+	)
+	(label "USB_CC1"
+		(at 68.58 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3654b7ba-f5d9-499b-91b9-4b9097e6417e")
+	)
+	(label "XOUT"
+		(at 320 258 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "39859f12-a7ff-4a59-979c-a80a53e254e1")
 	)
 	(label "VREG_GND"
 		(at 168.91 40.64 0)
@@ -6938,6 +7086,46 @@
 		)
 		(uuid "3d2fa63c-4ad0-4ff9-abdd-d20fb907a7d3")
 	)
+	(label "GPIO10"
+		(at 320 216 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3e7d4561-11cf-4a45-824f-4d9bd8af9556")
+	)
+	(label "LED_D8_DOUT"
+		(at 279.4 267.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "41b6625b-86a5-461d-9c85-426462528688")
+	)
+	(label "VREG_AVDD"
+		(at 121.92 44.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "42778f89-7d8d-4a12-8b34-38ea80b3cc05")
+	)
+	(label "USB_CONN_DP"
+		(at 62.23 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "436ab7c2-895f-4c35-9763-ee3851be309f")
+	)
 	(label "3V3"
 		(at 104.14 22.86 180)
 		(effects
@@ -6947,6 +7135,16 @@
 			(justify right bottom)
 		)
 		(uuid "454c16e5-63a4-41f0-bf30-241ed2b13a1c")
+	)
+	(label "GPIO4"
+		(at 320 132 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "47e2110c-b94e-4f42-b344-5d262db448a0")
 	)
 	(label "5V"
 		(at 271.78 209.55 180)
@@ -6958,6 +7156,16 @@
 		)
 		(uuid "48370fac-e7a1-40b2-be2a-b27e58b70e13")
 	)
+	(label "USB_DM"
+		(at 320 272 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "49c28fcd-19a7-4bf5-9180-f7c61abb73e5")
+	)
 	(label "SHIELD_GND_TYPE_C"
 		(at 21.59 63.5 180)
 		(effects
@@ -6967,6 +7175,26 @@
 			(justify right bottom)
 		)
 		(uuid "4ad307c7-a68c-4ebd-82d3-2f7fce64849b")
+	)
+	(label "LED_D2_DOUT"
+		(at 350 188 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "51b2ad22-fc0c-4882-b53a-96d9feffcbda")
+	)
+	(label "GPIO2"
+		(at 320 104 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5341da94-694c-42ec-9d32-8624c5527f79")
 	)
 	(label "5V"
 		(at 273.05 120.65 180)
@@ -6978,6 +7206,16 @@
 		)
 		(uuid "54a65010-c4cd-4db6-9ac5-94d02f2a631d")
 	)
+	(label "LED_D9_DOUT"
+		(at 279.4 290.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "579cae35-1c86-4b13-9fc1-d78e84867a8e")
+	)
 	(label "GPIO9"
 		(at 165.1 74.93 0)
 		(effects
@@ -6988,6 +7226,26 @@
 		)
 		(uuid "58cc1f9d-df94-4cdf-a2aa-8594ef146988")
 	)
+	(label "LED_D9_DOUT"
+		(at 350 286 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b65aeed-5d4c-49d2-8b26-cdf2ba94e446")
+	)
+	(label "QSPI_SS_N"
+		(at 350 62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b6d1748-0104-48a8-9854-adf90df74ad9")
+	)
 	(label "5V"
 		(at 293.37 264.16 180)
 		(effects
@@ -6997,6 +7255,16 @@
 			(justify right bottom)
 		)
 		(uuid "5c8280d6-cb9e-4df4-afca-1a142025acc4")
+	)
+	(label "LED_DATA_IN"
+		(at 265.43 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5cdc3a06-c790-4d04-9a14-d0e84d23bf27")
 	)
 	(label "1V1"
 		(at 157.48 36.83 0)
@@ -7048,6 +7316,26 @@
 		)
 		(uuid "5e13762e-26cb-4ff8-ae2e-8ee22e451d71")
 	)
+	(label "GND"
+		(at 320 34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5f9205ee-c340-4a2d-b239-c81bb98281c0")
+	)
+	(label "RUN_N"
+		(at 114.3 67.31 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "61cc533a-eb04-4e9f-815c-929e42dae703")
+	)
 	(label "GPIO4"
 		(at 165.1 62.23 0)
 		(effects
@@ -7058,6 +7346,26 @@
 		)
 		(uuid "665fac46-ac9d-4c8c-9404-550fbce91d28")
 	)
+	(label "LED_D6_DOUT"
+		(at 350 244 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "67ff7f8d-84db-48a6-8583-0e6203168e8b")
+	)
+	(label "LED_DATA_5V_BUF"
+		(at 350 146 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "69c47160-4b9e-4497-8c64-45dbc936c825")
+	)
 	(label "GPIO1"
 		(at 186.69 149.86 0)
 		(effects
@@ -7067,6 +7375,56 @@
 			(justify left bottom)
 		)
 		(uuid "69e55b1d-686b-4c3d-b6ef-8c616a1fd2d4")
+	)
+	(label "LED_D3_DOUT"
+		(at 280.67 151.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c9301c8-2390-44a7-8021-a6c325e04dcb")
+	)
+	(label "LED_DATA_3V3"
+		(at 350 132 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6f9a49aa-c598-479f-925f-0c248e60f6a3")
+	)
+	(label "LED_D1_DOUT"
+		(at 280.67 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7134e2c9-2194-4e8c-a075-204a1a8b1c74")
+	)
+	(label "LED_D7_DOUT"
+		(at 279.4 243.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "722112c0-dc5e-48f3-ab56-c72a894aa306")
+	)
+	(label "LED_DATA_3V3"
+		(at 215.9 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "72fcff6b-496f-4b65-96a8-cbba9bbdaccb")
 	)
 	(label "5V"
 		(at 83.82 123.19 0)
@@ -7088,6 +7446,66 @@
 		)
 		(uuid "741669f6-ac28-4f9a-8315-a64c1a3fd8b8")
 	)
+	(label "3V3"
+		(at 320 62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "761b9db3-f97c-48e1-975c-7a7969c32855")
+	)
+	(label "GPIO3"
+		(at 320 118 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "76e7c4b1-698e-4bba-a911-284e6106f5b9")
+	)
+	(label "LED_DATA_5V_BUF"
+		(at 243.84 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "77557f73-d76b-4e90-b38d-ac5dfbba3b00")
+	)
+	(label "USB_CONN_DM"
+		(at 350 20 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "77e6d277-7ab6-41c8-b258-0b0dab791a71")
+	)
+	(label "RUN_N"
+		(at 350 76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7bd65f21-f66e-4bfe-b02d-b2b87ad3d4e3")
+	)
+	(label "LED_D2_DOUT"
+		(at 280.67 128.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7f23f613-478c-458a-9b99-0f7015e3e87f")
+	)
 	(label "BTN"
 		(at 223.52 40.64 180)
 		(effects
@@ -7108,6 +7526,16 @@
 		)
 		(uuid "814714da-42d8-4578-b58d-eade055a14db")
 	)
+	(label "VREG_LX"
+		(at 144.78 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "831a65b0-f663-4dd5-9fc0-fe6a8e3c2a27")
+	)
 	(label "1V1"
 		(at 172.72 30.48 0)
 		(effects
@@ -7117,6 +7545,16 @@
 			(justify left bottom)
 		)
 		(uuid "8555a70a-5ed7-43d5-b463-79029c582a79")
+	)
+	(label "QSPI_SS_N"
+		(at 114.3 85.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "86d2ee98-597e-4717-b7b4-68c2694c1c6f")
 	)
 	(label "GPIO4"
 		(at 186.69 157.48 0)
@@ -7158,6 +7596,16 @@
 		)
 		(uuid "8ec8c3f2-f697-4070-a39c-a69f4ee3eb00")
 	)
+	(label "GPIO7"
+		(at 320 174 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "960e015c-095a-467b-b009-a0288965fb2e")
+	)
 	(label "XIN"
 		(at 109.22 105.41 180)
 		(effects
@@ -7167,6 +7615,26 @@
 			(justify right bottom)
 		)
 		(uuid "97924842-f2bf-4274-aca8-c2835f7b8094")
+	)
+	(label "1V1"
+		(at 320 76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "99617e59-1cf0-4392-bf1f-125df32058bc")
+	)
+	(label "USB_CC2"
+		(at 72.39 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a13df3f-e56f-4315-9d03-098c56810752")
 	)
 	(label "GPIO3"
 		(at 165.1 59.69 0)
@@ -7198,6 +7666,26 @@
 		)
 		(uuid "9d82d482-84fb-467c-950d-317a65a1c08c")
 	)
+	(label "GPIO9"
+		(at 320 202 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9e4244e1-9ecc-4895-82ac-929ebad4e1d3")
+	)
+	(label "GND"
+		(at 320 48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9ec6ad9e-8d66-46a9-8926-ad9d8e85b25b")
+	)
 	(label "5V"
 		(at 226.06 99.06 180)
 		(effects
@@ -7227,6 +7715,16 @@
 			(justify right bottom)
 		)
 		(uuid "a236b1a1-e598-4709-ad44-a4e7e8e6a397")
+	)
+	(label "GPIO5"
+		(at 320 146 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a3b6252a-9543-4f2b-afdd-8da39bedb255")
 	)
 	(label "5V"
 		(at 293.37 125.73 180)
@@ -7278,6 +7776,16 @@
 		)
 		(uuid "b0e8534a-6f05-4597-8773-89cc010f7dee")
 	)
+	(label "XIN"
+		(at 320 244 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b38fa4b7-1dc1-49d5-b67a-5cca45eefe4a")
+	)
 	(label "GPIO5"
 		(at 186.69 160.02 0)
 		(effects
@@ -7308,6 +7816,46 @@
 		)
 		(uuid "b78b97bf-a073-4204-b045-aea221faf4be")
 	)
+	(label "5V"
+		(at 320 20 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b827a088-cca1-4e6b-80de-20d6d4649427")
+	)
+	(label "LED_D4_DOUT"
+		(at 350 216 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba878f94-9492-4cbd-9815-a33f092e3286")
+	)
+	(label "USB_CC2"
+		(at 350 48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bbbd8422-1c8e-4e99-83ea-5683134a108a")
+	)
+	(label "VREG_LX"
+		(at 350 90 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd13c484-a7d5-487e-b5ad-3549a929d8c0")
+	)
 	(label "3V3"
 		(at 95.25 67.31 180)
 		(effects
@@ -7337,6 +7885,16 @@
 			(justify right bottom)
 		)
 		(uuid "c35acc83-8fc7-45d7-a32a-396e97879ab9")
+	)
+	(label "USB_CONN_DP"
+		(at 320 300 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c3c8f781-18cf-430f-a87b-3cafce2804f5")
 	)
 	(label "5V"
 		(at 273.05 308.61 180)
@@ -7388,6 +7946,16 @@
 		)
 		(uuid "cf7da6a9-5b3a-4142-b1b4-3293c3c3bf35")
 	)
+	(label "LED_D3_DOUT"
+		(at 350 202 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d148c5e9-8d10-4684-ba8b-7e9e4867108e")
+	)
 	(label "3V3"
 		(at 36.83 125.73 180)
 		(effects
@@ -7438,6 +8006,16 @@
 		)
 		(uuid "dae6c346-d571-4d19-b577-4f2e4b0f8417")
 	)
+	(label "USB_CONN_DM"
+		(at 62.23 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dfb5060d-9d41-4117-88e5-f5534ef89684")
+	)
 	(label "5V"
 		(at 271.78 186.69 180)
 		(effects
@@ -7447,6 +8025,36 @@
 			(justify right bottom)
 		)
 		(uuid "dfcde895-9be9-485a-988e-e5f3258f7f64")
+	)
+	(label "LED_D4_DOUT"
+		(at 279.4 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e0ad88fd-f8f2-4500-b6a5-91331f346169")
+	)
+	(label "VREG_AVDD"
+		(at 350 104 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e2bf3b91-1f9c-4f85-8845-71e7bfac8bf2")
+	)
+	(label "USB_DP"
+		(at 320 286 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e44c7a34-f9c7-4f64-9a4f-c90fc8b13582")
 	)
 	(label "GPIO8"
 		(at 165.1 72.39 0)
@@ -7478,6 +8086,26 @@
 		)
 		(uuid "e5885750-48d8-456c-978d-97b9022f744c")
 	)
+	(label "LED_D1_DOUT"
+		(at 350 174 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9782889-6299-482f-8a9e-7c9182b9b108")
+	)
+	(label "LED_D5_DOUT"
+		(at 350 230 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eb7edf90-a341-4ade-ad11-faca929e2de6")
+	)
 	(label "5V"
 		(at 264.16 85.09 180)
 		(effects
@@ -7508,6 +8136,16 @@
 		)
 		(uuid "ed6930d8-2dda-4938-b1a0-ab22219ec66e")
 	)
+	(label "GPIO6"
+		(at 320 160 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f938d66b-e4d1-46b7-920a-980fbcec3798")
+	)
 	(label "3V3"
 		(at 82.55 113.03 0)
 		(effects
@@ -7527,6 +8165,184 @@
 			(justify left bottom)
 		)
 		(uuid "fc856938-752f-4b6a-8dca-e48da0f40fa7")
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 244 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "00223ad0-bdae-4d59-9a90-bce2542bd957")
+		(property "Reference" "TP17"
+			(at 322.562 242.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3b79f0af-c2fa-429f-af78-a00165c32453")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 118 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "005c7f4e-fa84-4e34-9181-f079a1138539")
+		(property "Reference" "TP29"
+			(at 347.438 116.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fc06e404-be93-4212-b67f-d3c337daf08a")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP29")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7602,6 +8418,184 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 188 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0352a1de-39ce-4b06-b6ba-d3969b1b01d1")
+		(property "Reference" "TP34"
+			(at 347.438 186.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "57894545-c8ce-4aaf-ad80-0fc14d6da314")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 300 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "038c3a18-f024-494a-b507-5ee4ec98e234")
+		(property "Reference" "TP21"
+			(at 322.562 298.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6c266b8-8bcb-4893-9e04-541d877fefad")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP21")
 					(unit 1)
 				)
 			)
@@ -8487,6 +9481,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "D8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 118 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "15b413fd-0f82-47c8-8a15-dd2a452ab980")
+		(property "Reference" "TP8"
+			(at 322.562 116.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 118 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d53c997-d2b4-4863-976f-fec9050e18c2")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -9488,6 +10571,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 104 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "27611f09-afc8-4554-9cb3-4e97f3c58c7c")
+		(property "Reference" "TP28"
+			(at 347.438 102.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8434030c-249f-4811-9a85-79db8ebdeedb")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 271.78 85.09 90)
 		(unit 1)
@@ -9639,6 +10811,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 146 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "28871b07-e3d8-440f-a636-5d0110364733")
+		(property "Reference" "TP10"
+			(at 322.562 144.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "00a15fca-3100-48b0-a541-014427317283")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP10")
 					(unit 1)
 				)
 			)
@@ -10114,6 +11375,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2c3da100-d477-4ea9-a4af-9cec06654e68")
+		(property "Reference" "TP2"
+			(at 322.562 32.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b4d28df2-6168-46c3-9fa7-4ce01b01b483")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -10833,6 +12183,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 90 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3bbf8ffc-2737-47a5-9f53-9543f75c1eb4")
+		(property "Reference" "TP6"
+			(at 322.562 88.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa020596-9e39-4c38-ac50-21ee8ec12a5e")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 256.54 106.68 270)
 		(unit 1)
@@ -10984,6 +12423,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3cec0220-5e28-4ff6-a3af-24a7791123d7")
+		(property "Reference" "TP26"
+			(at 347.438 74.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1ded9e7e-f269-459e-9966-9175c797e7aa")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP26")
 					(unit 1)
 				)
 			)
@@ -11144,6 +12672,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "44842e15-cec2-4857-b763-b1e152cd86bc")
+		(property "Reference" "TP4"
+			(at 322.562 60.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4c1ab8c7-b2c8-4415-a8a1-d9bf82733318")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -11471,6 +13088,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4882205c-9fb7-4844-bc75-ab556a7d3ce9")
+		(property "Reference" "TP23"
+			(at 347.438 32.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7340c884-7eda-4328-aa66-229bb873d288")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 293.37 248.92 0)
 		(unit 1)
@@ -11622,6 +13328,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 188 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "52d8c26c-ef67-4fec-ad29-7e4bdfb83f3e")
+		(property "Reference" "TP13"
+			(at 322.562 186.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6e4bda2f-8f22-418c-abe5-ea8d58f4a870")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP13")
 					(unit 1)
 				)
 			)
@@ -11944,6 +13739,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 174 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "63636c43-d5b4-4da3-aff1-368c3cd435e4")
+		(property "Reference" "TP33"
+			(at 347.438 172.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8b8c409f-372e-435b-97a5-e31888f6a544")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "LED:WS2812B")
 		(at 271.78 172.72 0)
 		(unit 1)
@@ -12181,6 +14065,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 132 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6bd32e50-d8b0-4d67-bf0a-b21b80ed2cce")
+		(property "Reference" "TP30"
+			(at 347.438 130.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5585fa3c-c9c5-4209-885c-792f13508d0b")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP30")
 					(unit 1)
 				)
 			)
@@ -12848,6 +14821,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 90 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75628371-a8a3-489e-86ac-c592b821be36")
+		(property "Reference" "TP27"
+			(at 347.438 88.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7c901ca1-093d-4a31-8de9-a0b70cadf4d5")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 76.2 38.1 90)
 		(unit 1)
@@ -13004,6 +15066,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 132 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7a8a3939-5168-4b17-ac4a-85fc9f717bbf")
+		(property "Reference" "TP9"
+			(at 322.562 130.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 132 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba5e99b0-95d8-4e03-970e-bdd183038bde")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:NetTie_2")
 		(at 76.2 67.31 0)
 		(unit 1)
@@ -13133,6 +15284,273 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "NT1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 244 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "804706d8-428c-476b-8e2b-40e139de4876")
+		(property "Reference" "TP38"
+			(at 347.438 242.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4047c31d-f435-4d6e-a684-a265a6c720b1")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8222f221-020c-4398-8d33-93913b93fce2")
+		(property "Reference" "TP25"
+			(at 347.438 60.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6dee8837-3d39-4fed-9ae1-ea509ad447d9")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 286 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "842a470b-9cae-45cd-a686-096daa2e7be9")
+		(property "Reference" "TP41"
+			(at 347.438 284.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8df8bc17-46ec-4a1e-a251-b253ece8985e")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP41")
 					(unit 1)
 				)
 			)
@@ -13533,6 +15951,273 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 202 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8be9f5c4-5f81-489d-a162-237d0a82b5d1")
+		(property "Reference" "TP35"
+			(at 347.438 200.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "87da2ee7-0f6a-44bd-94cf-b88cb841207b")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 272 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8c0b0f99-2761-42c2-8b57-bde07731206c")
+		(property "Reference" "TP19"
+			(at 322.562 270.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2fa4ea16-3d56-4443-948c-6389f94fb3de")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 160 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d49ce0b-dc3d-4c3c-bb93-a0fbca474157")
+		(property "Reference" "TP11"
+			(at 322.562 158.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e974c88-6f8c-4741-a77a-0755e4c7ed57")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 271.78 180.34 0)
 		(unit 1)
@@ -13777,6 +16462,184 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 272 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8eee102e-053d-407b-9799-4cefa71bcb86")
+		(property "Reference" "TP40"
+			(at 347.438 270.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 272 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f266b8d5-3011-4737-a1af-3face5e4d42f")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 20 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8f2704da-a0da-4a4a-933f-f0ad38ba6afa")
+		(property "Reference" "TP22"
+			(at 347.438 18.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8fcf948d-df95-476c-8643-bd9a2a78173a")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 208.28 66.04 0)
 		(unit 1)
@@ -13929,6 +16792,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "C21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 216 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "958dc06f-c391-4ced-814b-d7e408af753a")
+		(property "Reference" "TP36"
+			(at 347.438 214.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8ee52fbb-80b9-4a73-b65f-1e9fcf1e0678")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP36")
 					(unit 1)
 				)
 			)
@@ -14165,6 +17117,362 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 20 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "984ee1f3-0f91-4cc2-9928-02ab9371532b")
+		(property "Reference" "TP1"
+			(at 322.562 18.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 20 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30fc3fde-a76f-4fb3-bd58-c76021de6506")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 146 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "99da6e6e-e62b-4d75-ae42-b7d2870a0b0c")
+		(property "Reference" "TP31"
+			(at 347.438 144.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 146 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9e3af2cb-e567-46a8-820a-6cf9ed4a50eb")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 286 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9a63ec33-0346-4080-8b98-6accd1f2ea87")
+		(property "Reference" "TP20"
+			(at 322.562 284.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "068b549e-406b-455d-9f46-972d3d090d6d")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 104 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a010cc47-f05b-4372-987d-b0b8aadc8d7f")
+		(property "Reference" "TP7"
+			(at 322.562 102.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 104 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dad05ff2-f98b-4a69-8414-a996735a744a")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -14574,6 +17882,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 230 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a8c56c54-1078-496e-8f32-7ef0c0c88871")
+		(property "Reference" "TP37"
+			(at 347.438 228.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3736a4f2-e6cb-4848-96bc-e2cce16110f2")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "LED:WS2812B")
 		(at 271.78 243.84 0)
 		(unit 1)
@@ -14811,6 +18208,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 174 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b2101d82-f310-47ea-8beb-acc0ba4d80b7")
+		(property "Reference" "TP12"
+			(at 322.562 172.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "563f89d4-0e58-476b-bdd0-b436452d4d5b")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP12")
 					(unit 1)
 				)
 			)
@@ -16027,6 +19513,96 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 24.13 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c0eff271-f555-40c3-81a9-4dca91652fc0")
+		(property "Reference" "NT2"
+			(at 24.13 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB_SHIELD_BOND"
+			(at 24.13 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 24.13 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Explicit USB Type-C shield-to-logic-ground bond intent"
+			(at 24.13 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "Schematic intent marker for the existing direct copper bond at the USB connector entry; no separate BOM item."
+			(at 24.13 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "511156b2-86af-4a95-8b6b-89e224144949")
+		)
+		(pin "2"
+			(uuid "746379b1-59ae-4165-94c8-a747d39bf79e")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "NT2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 71.12 44.45 90)
 		(unit 1)
@@ -16177,6 +19753,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 230 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c45b1f8b-52f2-41f0-8d05-14ad8246af4d")
+		(property "Reference" "TP16"
+			(at 322.562 228.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 230 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc4d51a1-84ee-4af7-ad0a-f160fc129084")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP16")
 					(unit 1)
 				)
 			)
@@ -16817,6 +20482,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 216 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d349687b-bab6-480e-8579-7f2580d351bb")
+		(property "Reference" "TP15"
+			(at 322.562 214.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 216 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b55f98aa-f158-4291-b462-3004f14fce11")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 104.14 46.99 0)
 		(unit 1)
@@ -17381,6 +21135,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 258 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dd6660f1-d244-40ae-9460-bfdb1158c2dd")
+		(property "Reference" "TP39"
+			(at 347.438 256.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 258 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 258 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 258 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 258 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 258 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "51c5f00a-85e1-4742-8ebf-f35a5d5a4b5e")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 106.68 36.83 0)
 		(unit 1)
@@ -17535,6 +21378,184 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 160 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e04bb0b1-ec25-409f-bebf-b1535ce474e3")
+		(property "Reference" "TP32"
+			(at 347.438 158.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 160 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "17f2ab07-644b-4c44-92da-b716da5ecf77")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e175e164-7e43-427d-9dd9-05a5e0755a0a")
+		(property "Reference" "TP5"
+			(at 322.562 74.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "04621e54-d66c-4192-b9bf-f88ef36939bd")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -18570,6 +22591,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 202 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f2432f68-37de-4d8a-b64f-01f2c7dd9fdc")
+		(property "Reference" "TP14"
+			(at 322.562 200.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 202 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "193941b0-1a5c-4aaa-88f7-649b19f4fd66")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 293.37 133.35 0)
 		(unit 1)
@@ -18648,6 +22758,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Pads:Tomachie_TP_W")
+		(at 349.238 48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f693ca44-88b0-475c-9ec6-474a4cee1307")
+		(property "Reference" "TP24"
+			(at 347.438 46.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Tomachie_TP_W"
+			(at 349.238 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 349.238 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.238 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 349.238 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 349.238 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "15599966-fb92-4c9a-9437-a09367a0bae4")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 294.64 111.76 0)
 		(unit 1)
@@ -18720,6 +22919,95 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Pads:Tomachie_TP_E")
+		(at 320.762 48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f8fb4f28-bef3-48fb-a8e2-88d001926672")
+		(property "Reference" "TP3"
+			(at 322.562 46.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Tomachie_TP_E"
+			(at 320.762 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Pads:TPS127"
+			(at 320.762 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.762 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Flying-probe test point"
+			(at 320.762 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Test_Access" "Flying probe / ICT"
+			(at 320.762 48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5e91c1c6-40dd-4984-bdcd-199a6170b37b")
+		)
+		(instances
+			(project "Lamoka1-DEV-board"
+				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
+					(reference "TP3")
 					(unit 1)
 				)
 			)
@@ -18886,2019 +23174,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 24.13 63.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "c0eff271-f555-40c3-81a9-4dca91652fc0")
-		(property "Reference" "NT2"
-			(at 24.13 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "USB_SHIELD_BOND"
-			(at 24.13 62.23 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 24.13 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 24.13 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Explicit USB Type-C shield-to-logic-ground bond intent"
-			(at 24.13 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" "Schematic intent marker for the existing direct copper bond at the USB connector entry; no separate BOM item."
-			(at 24.13 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "511156b2-86af-4a95-8b6b-89e224144949")
-		)
-		(pin "2"
-			(uuid "746379b1-59ae-4165-94c8-a747d39bf79e")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "NT2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 26.67 63.5) (xy 26.67 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f9569fc2-b100-4be4-9053-19d93bd8143b")
-	)
-	(wire
-		(pts
-			(xy 26.67 66.04) (xy 21.59 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5288fad1-7218-4e22-871c-10fff865f47f")
-	)
-	(label "USB_CONN_DP"
-		(at 62.23 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "436ab7c2-895f-4c35-9763-ee3851be309f")
-	)
-	(label "USB_CONN_DM"
-		(at 62.23 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dfb5060d-9d41-4117-88e5-f5534ef89684")
-	)
-	(label "USB_CC1"
-		(at 68.58 35.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3654b7ba-f5d9-499b-91b9-4b9097e6417e")
-	)
-	(label "USB_CC2"
-		(at 72.39 38.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9a13df3f-e56f-4315-9d03-098c56810752")
-	)
-	(label "QSPI_SS_N"
-		(at 114.3 85.09 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "86d2ee98-597e-4717-b7b4-68c2694c1c6f")
-	)
-	(label "RUN_N"
-		(at 114.3 67.31 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "61cc533a-eb04-4e9f-815c-929e42dae703")
-	)
-	(label "VREG_LX"
-		(at 144.78 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "831a65b0-f663-4dd5-9fc0-fe6a8e3c2a27")
-	)
-	(label "VREG_AVDD"
-		(at 121.92 44.45 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "42778f89-7d8d-4a12-8b34-38ea80b3cc05")
-	)
-	(label "XTAL_RETURN"
-		(at 245.11 64.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "011d8e76-824b-4038-b330-1ee6681f5731")
-	)
-	(label "LED_DATA_3V3"
-		(at 215.9 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "72fcff6b-496f-4b65-96a8-cbba9bbdaccb")
-	)
-	(label "LED_DATA_5V_BUF"
-		(at 243.84 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "77557f73-d76b-4e90-b38d-ac5dfbba3b00")
-	)
-	(label "LED_DATA_IN"
-		(at 265.43 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5cdc3a06-c790-4d04-9a14-d0e84d23bf27")
-	)
-	(label "LED_D1_DOUT"
-		(at 280.67 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7134e2c9-2194-4e8c-a075-204a1a8b1c74")
-	)
-	(label "LED_D2_DOUT"
-		(at 280.67 128.27 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7f23f613-478c-458a-9b99-0f7015e3e87f")
-	)
-	(label "LED_D3_DOUT"
-		(at 280.67 151.13 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c9301c8-2390-44a7-8021-a6c325e04dcb")
-	)
-	(label "LED_D4_DOUT"
-		(at 279.4 172.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e0ad88fd-f8f2-4500-b6a5-91331f346169")
-	)
-	(label "LED_D5_DOUT"
-		(at 279.4 194.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "08685aca-b6d7-45ba-8dea-1f2d89f21d27")
-	)
-	(label "LED_D6_DOUT"
-		(at 279.4 217.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0817af0e-31f2-47ca-9597-e3eace934e29")
-	)
-	(label "LED_D7_DOUT"
-		(at 279.4 243.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "722112c0-dc5e-48f3-ab56-c72a894aa306")
-	)
-	(label "LED_D8_DOUT"
-		(at 279.4 267.97 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "41b6625b-86a5-461d-9c85-426462528688")
-	)
-	(label "LED_D9_DOUT"
-		(at 279.4 290.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "579cae35-1c86-4b13-9fc1-d78e84867a8e")
-	)
-	(label "5V"
-		(at 320 20 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b827a088-cca1-4e6b-80de-20d6d4649427")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 20 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "984ee1f3-0f91-4cc2-9928-02ab9371532b")
-		(property "Reference" "TP1"
-			(at 322.562 18.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "30fc3fde-a76f-4fb3-bd58-c76021de6506")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GND"
-		(at 320 34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5f9205ee-c340-4a2d-b239-c81bb98281c0")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2c3da100-d477-4ea9-a4af-9cec06654e68")
-		(property "Reference" "TP2"
-			(at 322.562 32.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b4d28df2-6168-46c3-9fa7-4ce01b01b483")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GND"
-		(at 320 48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9ec6ad9e-8d66-46a9-8926-ad9d8e85b25b")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 48 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f8fb4f28-bef3-48fb-a8e2-88d001926672")
-		(property "Reference" "TP3"
-			(at 322.562 46.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5e91c1c6-40dd-4984-bdcd-199a6170b37b")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "3V3"
-		(at 320 62 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "761b9db3-f97c-48e1-975c-7a7969c32855")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 62 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "44842e15-cec2-4857-b763-b1e152cd86bc")
-		(property "Reference" "TP4"
-			(at 322.562 60.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4c1ab8c7-b2c8-4415-a8a1-d9bf82733318")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "1V1"
-		(at 320 76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "99617e59-1cf0-4392-bf1f-125df32058bc")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e175e164-7e43-427d-9dd9-05a5e0755a0a")
-		(property "Reference" "TP5"
-			(at 322.562 74.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "04621e54-d66c-4192-b9bf-f88ef36939bd")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO1"
-		(at 320 90 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "18e4da61-e707-4351-b188-2b051b5bed0d")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 90 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3bbf8ffc-2737-47a5-9f53-9543f75c1eb4")
-		(property "Reference" "TP6"
-			(at 322.562 88.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fa020596-9e39-4c38-ac50-21ee8ec12a5e")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO2"
-		(at 320 104 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5341da94-694c-42ec-9d32-8624c5527f79")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 104 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a010cc47-f05b-4372-987d-b0b8aadc8d7f")
-		(property "Reference" "TP7"
-			(at 322.562 102.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dad05ff2-f98b-4a69-8414-a996735a744a")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO3"
-		(at 320 118 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "76e7c4b1-698e-4bba-a911-284e6106f5b9")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 118 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "15b413fd-0f82-47c8-8a15-dd2a452ab980")
-		(property "Reference" "TP8"
-			(at 322.562 116.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2d53c997-d2b4-4863-976f-fec9050e18c2")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO4"
-		(at 320 132 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "47e2110c-b94e-4f42-b344-5d262db448a0")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 132 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7a8a3939-5168-4b17-ac4a-85fc9f717bbf")
-		(property "Reference" "TP9"
-			(at 322.562 130.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ba5e99b0-95d8-4e03-970e-bdd183038bde")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO5"
-		(at 320 146 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a3b6252a-9543-4f2b-afdd-8da39bedb255")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 146 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "28871b07-e3d8-440f-a636-5d0110364733")
-		(property "Reference" "TP10"
-			(at 322.562 144.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "00a15fca-3100-48b0-a541-014427317283")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO6"
-		(at 320 160 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f938d66b-e4d1-46b7-920a-980fbcec3798")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 160 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8d49ce0b-dc3d-4c3c-bb93-a0fbca474157")
-		(property "Reference" "TP11"
-			(at 322.562 158.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4e974c88-6f8c-4741-a77a-0755e4c7ed57")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO7"
-		(at 320 174 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "960e015c-095a-467b-b009-a0288965fb2e")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 174 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b2101d82-f310-47ea-8beb-acc0ba4d80b7")
-		(property "Reference" "TP12"
-			(at 322.562 172.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "563f89d4-0e58-476b-bdd0-b436452d4d5b")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO8"
-		(at 320 188 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "20eb74c1-ab7d-494e-ac22-8464a03984a8")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 188 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "52d8c26c-ef67-4fec-ad29-7e4bdfb83f3e")
-		(property "Reference" "TP13"
-			(at 322.562 186.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6e4bda2f-8f22-418c-abe5-ea8d58f4a870")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO9"
-		(at 320 202 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9e4244e1-9ecc-4895-82ac-929ebad4e1d3")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 202 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f2432f68-37de-4d8a-b64f-01f2c7dd9fdc")
-		(property "Reference" "TP14"
-			(at 322.562 200.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "193941b0-1a5c-4aaa-88f7-649b19f4fd66")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GPIO10"
-		(at 320 216 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3e7d4561-11cf-4a45-824f-4d9bd8af9556")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 216 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d349687b-bab6-480e-8579-7f2580d351bb")
-		(property "Reference" "TP15"
-			(at 322.562 214.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b55f98aa-f158-4291-b462-3004f14fce11")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "BTN"
-		(at 320 230 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "334d1355-2375-4935-a94e-2f7f013d768a")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 230 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c45b1f8b-52f2-41f0-8d05-14ad8246af4d")
-		(property "Reference" "TP16"
-			(at 322.562 228.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cc4d51a1-84ee-4af7-ad0a-f160fc129084")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "XIN"
-		(at 320 244 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b38fa4b7-1dc1-49d5-b67a-5cca45eefe4a")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 244 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00223ad0-bdae-4d59-9a90-bce2542bd957")
-		(property "Reference" "TP17"
-			(at 322.562 242.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3b79f0af-c2fa-429f-af78-a00165c32453")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "XOUT"
-		(at 320 258 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "39859f12-a7ff-4a59-979c-a80a53e254e1")
-	)
-	(symbol
 		(lib_id "Pads:Tomachie_TP_E")
 		(at 320.762 258 0)
 		(unit 1)
@@ -20982,2283 +23257,6 @@
 			(project "Lamoka1-DEV-board"
 				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
 					(reference "TP18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "USB_DM"
-		(at 320 272 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "49c28fcd-19a7-4bf5-9180-f7c61abb73e5")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 272 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8c0b0f99-2761-42c2-8b57-bde07731206c")
-		(property "Reference" "TP19"
-			(at 322.562 270.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2fa4ea16-3d56-4443-948c-6389f94fb3de")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "USB_DP"
-		(at 320 286 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e44c7a34-f9c7-4f64-9a4f-c90fc8b13582")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 286 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9a63ec33-0346-4080-8b98-6accd1f2ea87")
-		(property "Reference" "TP20"
-			(at 322.562 284.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "068b549e-406b-455d-9f46-972d3d090d6d")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "USB_CONN_DP"
-		(at 320 300 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c3c8f781-18cf-430f-a87b-3cafce2804f5")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_E")
-		(at 320.762 300 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "038c3a18-f024-494a-b507-5ee4ec98e234")
-		(property "Reference" "TP21"
-			(at 322.562 298.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Tomachie_TP_E"
-			(at 320.762 300 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 320.762 300 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.762 300 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 320.762 300 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 320.762 300 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f6c266b8-8bcb-4893-9e04-541d877fefad")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "USB_CONN_DM"
-		(at 350 20 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "77e6d277-7ab6-41c8-b258-0b0dab791a71")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 20 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8f2704da-a0da-4a4a-933f-f0ad38ba6afa")
-		(property "Reference" "TP22"
-			(at 347.438 18.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 20 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8fcf948d-df95-476c-8643-bd9a2a78173a")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "USB_CC1"
-		(at 350 34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2e06f93f-b922-49af-9872-d78322438bcf")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4882205c-9fb7-4844-bc75-ab556a7d3ce9")
-		(property "Reference" "TP23"
-			(at 347.438 32.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7340c884-7eda-4328-aa66-229bb873d288")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP23")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "USB_CC2"
-		(at 350 48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bbbd8422-1c8e-4e99-83ea-5683134a108a")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 48 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f693ca44-88b0-475c-9ec6-474a4cee1307")
-		(property "Reference" "TP24"
-			(at 347.438 46.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "15599966-fb92-4c9a-9437-a09367a0bae4")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP24")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "QSPI_SS_N"
-		(at 350 62 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5b6d1748-0104-48a8-9854-adf90df74ad9")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 62 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8222f221-020c-4398-8d33-93913b93fce2")
-		(property "Reference" "TP25"
-			(at 347.438 60.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6dee8837-3d39-4fed-9ae1-ea509ad447d9")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "RUN_N"
-		(at 350 76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7bd65f21-f66e-4bfe-b02d-b2b87ad3d4e3")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3cec0220-5e28-4ff6-a3af-24a7791123d7")
-		(property "Reference" "TP26"
-			(at 347.438 74.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1ded9e7e-f269-459e-9966-9175c797e7aa")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VREG_LX"
-		(at 350 90 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bd13c484-a7d5-487e-b5ad-3549a929d8c0")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 90 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "75628371-a8a3-489e-86ac-c592b821be36")
-		(property "Reference" "TP27"
-			(at 347.438 88.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 90 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7c901ca1-093d-4a31-8de9-a0b70cadf4d5")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP27")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VREG_AVDD"
-		(at 350 104 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e2bf3b91-1f9c-4f85-8845-71e7bfac8bf2")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 104 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "27611f09-afc8-4554-9cb3-4e97f3c58c7c")
-		(property "Reference" "TP28"
-			(at 347.438 102.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8434030c-249f-4811-9a85-79db8ebdeedb")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "XTAL_RETURN"
-		(at 350 118 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "23d63317-3597-4d9c-b02b-2126f1993a00")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 118 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "005c7f4e-fa84-4e34-9181-f079a1138539")
-		(property "Reference" "TP29"
-			(at 347.438 116.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 118 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fc06e404-be93-4212-b67f-d3c337daf08a")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_DATA_3V3"
-		(at 350 132 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6f9a49aa-c598-479f-925f-0c248e60f6a3")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 132 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6bd32e50-d8b0-4d67-bf0a-b21b80ed2cce")
-		(property "Reference" "TP30"
-			(at 347.438 130.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5585fa3c-c9c5-4209-885c-792f13508d0b")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_DATA_5V_BUF"
-		(at 350 146 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "69c47160-4b9e-4497-8c64-45dbc936c825")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 146 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "99da6e6e-e62b-4d75-ae42-b7d2870a0b0c")
-		(property "Reference" "TP31"
-			(at 347.438 144.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 146 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9e3af2cb-e567-46a8-820a-6cf9ed4a50eb")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP31")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_DATA_IN"
-		(at 350 160 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "15414a18-3eac-49c2-92c6-a8f30532646a")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 160 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e04bb0b1-ec25-409f-bebf-b1535ce474e3")
-		(property "Reference" "TP32"
-			(at 347.438 158.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 160 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "17f2ab07-644b-4c44-92da-b716da5ecf77")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP32")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D1_DOUT"
-		(at 350 174 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e9782889-6299-482f-8a9e-7c9182b9b108")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 174 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "63636c43-d5b4-4da3-aff1-368c3cd435e4")
-		(property "Reference" "TP33"
-			(at 347.438 172.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8b8c409f-372e-435b-97a5-e31888f6a544")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP33")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D2_DOUT"
-		(at 350 188 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "51b2ad22-fc0c-4882-b53a-96d9feffcbda")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 188 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0352a1de-39ce-4b06-b6ba-d3969b1b01d1")
-		(property "Reference" "TP34"
-			(at 347.438 186.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 188 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "57894545-c8ce-4aaf-ad80-0fc14d6da314")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP34")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D3_DOUT"
-		(at 350 202 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d148c5e9-8d10-4684-ba8b-7e9e4867108e")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 202 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8be9f5c4-5f81-489d-a162-237d0a82b5d1")
-		(property "Reference" "TP35"
-			(at 347.438 200.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 202 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "87da2ee7-0f6a-44bd-94cf-b88cb841207b")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D4_DOUT"
-		(at 350 216 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ba878f94-9492-4cbd-9815-a33f092e3286")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 216 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "958dc06f-c391-4ced-814b-d7e408af753a")
-		(property "Reference" "TP36"
-			(at 347.438 214.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 216 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8ee52fbb-80b9-4a73-b65f-1e9fcf1e0678")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP36")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D5_DOUT"
-		(at 350 230 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "eb7edf90-a341-4ade-ad11-faca929e2de6")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 230 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a8c56c54-1078-496e-8f32-7ef0c0c88871")
-		(property "Reference" "TP37"
-			(at 347.438 228.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 230 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3736a4f2-e6cb-4848-96bc-e2cce16110f2")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP37")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D6_DOUT"
-		(at 350 244 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "67ff7f8d-84db-48a6-8583-0e6203168e8b")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 244 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "804706d8-428c-476b-8e2b-40e139de4876")
-		(property "Reference" "TP38"
-			(at 347.438 242.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 244 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4047c31d-f435-4d6e-a684-a265a6c720b1")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP38")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D7_DOUT"
-		(at 350 258 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "252fbbcf-63ea-4cd6-8aef-9b4ec516458d")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 258 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dd6660f1-d244-40ae-9460-bfdb1158c2dd")
-		(property "Reference" "TP39"
-			(at 347.438 256.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 258 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 258 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 258 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 258 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 258 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "51c5f00a-85e1-4742-8ebf-f35a5d5a4b5e")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP39")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D8_DOUT"
-		(at 350 272 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "02d46481-0309-484f-84d8-0c0c72fa6c31")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 272 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8eee102e-053d-407b-9799-4cefa71bcb86")
-		(property "Reference" "TP40"
-			(at 347.438 270.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 272 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f266b8d5-3011-4737-a1af-3face5e4d42f")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LED_D9_DOUT"
-		(at 350 286 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5b65aeed-5d4c-49d2-8b26-cdf2ba94e446")
-	)
-	(symbol
-		(lib_id "Pads:Tomachie_TP_W")
-		(at 349.238 286 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "842a470b-9cae-45cd-a686-096daa2e7be9")
-		(property "Reference" "TP41"
-			(at 347.438 284.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Tomachie_TP_W"
-			(at 349.238 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Pads:TPS127"
-			(at 349.238 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.238 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Flying-probe test point"
-			(at 349.238 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Test_Access" "Flying probe / ICT"
-			(at 349.238 286 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8df8bc17-46ec-4a1e-a251-b253ece8985e")
-		)
-		(instances
-			(project "Lamoka1-DEV-board"
-				(path "/55d50423-0c9f-4738-972b-2a94300541f0"
-					(reference "TP41")
 					(unit 1)
 				)
 			)

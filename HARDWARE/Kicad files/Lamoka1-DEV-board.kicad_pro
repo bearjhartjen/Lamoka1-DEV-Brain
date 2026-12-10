@@ -472,6 +472,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -656,6 +657,12 @@
           "label": "KLC_S4.2_VREG_LX",
           "name": "KLC_S4.2_VREG_LX",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Test_Access",
+          "name": "Test_Access",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -714,7 +721,7 @@
         "uuid": "55d50423-0c9f-4738-972b-2a94300541f0"
       }
     ],
-    "used_designators": "U1-3,P1,SW1,D1-10,C1-13,C20-21,R1,R10-11,J1-2,X1,#PWR12-40",
+    "used_designators": "#PWR12-40,C1-13,C20-21,D1-10,J1-2,P1,R1,R10-11,SW1,U1-3,X1",
     "variants": []
   },
   "sheets": [
