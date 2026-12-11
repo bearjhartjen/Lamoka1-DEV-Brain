@@ -32,7 +32,7 @@ Lamoka1-DEV-Brain-R1 has been verified and even passed a [test](TESTS.md). Futur
 
 ## Features
 
-The biggest thing we can say about this unit is that it's built off of the RP2354A, other than that, it has a 10 pin header for GPIO access, a button for interface, ten addresable RGB LEDs, also for interface, and a USB-C port for its sole supply of power and firmware flashing/data access
+The biggest thing we can say about this unit is that it's built off of the RP2354A, other than that, it has a 13 pin header with GPIO access, a button for interface, ten addresable RGB LEDs, also for interface, and a USB-C port for its sole supply of power and firmware flashing/data access
 
 
 
