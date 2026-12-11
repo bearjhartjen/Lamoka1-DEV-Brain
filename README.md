@@ -8,7 +8,10 @@
 </p>
 
 <p align="center">
-<img src="Images/lamoka1-dev-brain-render-iso.png" alt="Lamoka1 DEV Brain" width="500">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-dev-brain-render-rotate-dark.gif">
+<img src="Images/lamoka1-dev-brain-render-rotate-light.gif" alt="Lamoka1 DEV Brain rotating render" width="500">
+</picture>
 <br>
 </p>
 

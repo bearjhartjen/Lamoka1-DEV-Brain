@@ -15,12 +15,15 @@ name: Board checks
 # On a push the generated files are committed back with [skip ci]. On a pull
 # request the same files are regenerated and the job fails when they differ.
 #
-# The DEV board has 6 ERC errors and 0 DRC errors today (all real, already
-# known). CI fails only when a count rises above that baseline; the full
-# reports are uploaded so the known ones stay visible.
+# Zero tolerance: any ERC error, DRC error or unconnected item fails the job.
+# The DEV board has known ERC errors, so expect it red until they are fixed;
+# the full reports are always uploaded so every item stays visible.
 
 on:
   push:
+    # All branches, like U-till: a tag push must not run the board job, whose
+    # artifact commit would push a branch named like the tag.
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 
@@ -35,8 +38,8 @@ env:
   BOARD_DIR: HARDWARE/Kicad files
   BOARD: Lamoka1-DEV-board
   IBOM_NAME: Lamoka1-DEV-Brain
-  ERC_BASELINE: "6"
-  DRC_BASELINE: "0"
+  IBOM_PIN: 363d5df487cb7d9ed34d2e4b3288683835f00dce
+  TOP_RENDER: lamoka1-dev-brain-render-top.png
 
 jobs:
   board:
@@ -57,6 +60,51 @@ jobs:
           command -v kicad-cli
           kicad-cli version
           python3 -c "import pcbnew, PIL; print('pcbnew', pcbnew.Version(), 'Pillow ok')"
+
+      - name: Did anything board-relevant change?
+        # Docs-only pushes (README, Images, BOARD-CI.md, ...) skip the KiCad
+        # pipeline below. Anything board-relevant, any doubt about the base
+        # commit, or any missing artifact runs the full pipeline as before.
+        id: board_changes
+        if: (success() || failure()) && steps.checkout.outcome == 'success'
+        run: |
+          set -euo pipefail
+          base=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          # No usable base (first push, new branch, force push): run everything.
+          if [ -z "$base" ] || [ -z "${base//0/}" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "No usable base commit; running the full board pipeline."
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A diff that cannot run must fail open too, not fail the step.
+          if ! changed=$(git diff --name-only "$base"...HEAD -- \
+              HARDWARE tools .github/workflows/board-checks.yml); then
+            echo "Could not diff against the base commit; running the full board pipeline."
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "$changed" ]; then
+            echo "Board-relevant files changed; running the full board pipeline."
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Nothing board-relevant changed. The heavy steps are skipped only
+          # when the committed artifacts exist to be current; a clean checkout
+          # alone does not prove that.
+          if [ -f "Build/Schematic_$BOARD.pdf" ] \
+             && [ -f "Images/$TOP_RENDER" ] \
+             && [ -f "$BOARD_DIR/BOM/$IBOM_NAME.html" ]; then
+            echo "Nothing board-relevant changed and the artifacts exist; skipping ERC, DRC, renders and the iBOM."
+            echo "relevant=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Generated artifacts are missing; running the full board pipeline."
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Link the private 3D models
         run: |
@@ -81,37 +129,35 @@ jobs:
           echo "linked $dst -> $src"
 
       - name: ERC
+        if: steps.board_changes.outputs.relevant != 'false'
         run: |
           set -euo pipefail
           mkdir -p reports
           kicad-cli sch erc --severity-all --output reports/erc.rpt "$BOARD_DIR/$BOARD.kicad_sch"
           grep -E "Found [0-9]+ violations" reports/erc.rpt || true
           errors=$(grep -c '; error' reports/erc.rpt || true)
-          echo "ERC errors: $errors (baseline $ERC_BASELINE)"
-          if [ "$errors" -gt "$ERC_BASELINE" ]; then
-            echo "::error::ERC has new errors above the baseline."
+          echo "ERC errors: $errors"
+          if [ "$errors" -gt 0 ]; then
+            echo "::error::ERC has errors."
             grep -B2 -A6 '; error' reports/erc.rpt
             exit 1
           fi
-          if [ "$errors" -lt "$ERC_BASELINE" ]; then
-            echo "::warning::ERC errors are below the baseline; lower ERC_BASELINE."
-          fi
 
       - name: DRC
+        # Like U-till: DRC runs even after a failed ERC, and only for
+        # board-relevant pushes.
+        if: (success() || failure()) && steps.checkout.outcome == 'success' && steps.board_changes.outputs.relevant != 'false'
         run: |
           set -euo pipefail
           mkdir -p reports
           kicad-cli pcb drc --severity-all --refill-zones --output reports/drc.rpt "$BOARD_DIR/$BOARD.kicad_pcb"
           grep -E "Found [0-9]+ (violations|unconnected)" reports/drc.rpt || true
           errors=$(grep -c '; error' reports/drc.rpt || true)
-          echo "DRC errors: $errors (baseline $DRC_BASELINE)"
-          if [ "$errors" -gt "$DRC_BASELINE" ]; then
-            echo "::error::DRC has new errors above the baseline."
+          echo "DRC errors: $errors"
+          if [ "$errors" -gt 0 ]; then
+            echo "::error::DRC has errors."
             grep -B2 -A6 '; error' reports/drc.rpt
             exit 1
-          fi
-          if [ "$errors" -lt "$DRC_BASELINE" ]; then
-            echo "::warning::DRC errors are below the baseline; lower DRC_BASELINE."
           fi
           if grep -Eq 'Found [1-9][0-9]* unconnected' reports/drc.rpt; then
             echo "::error::DRC found unconnected items."
@@ -120,7 +166,7 @@ jobs:
           fi
 
       - name: Schematic render (only when the schematic changed)
-        if: (success() || failure()) && steps.checkout.outcome == 'success'
+        if: (success() || failure()) && steps.checkout.outcome == 'success' && steps.board_changes.outputs.relevant != 'false'
         run: |
           set -euo pipefail
           base=""
@@ -130,8 +176,11 @@ jobs:
             base="${{ github.event.before }}"
           fi
           changed=1
+          # git diff --quiet exits 1 when something changed and non-zero when
+          # it cannot run; either way the condition fails, the schematic is
+          # re-rendered, and a broken base cannot keep a stale PDF.
           if [ -n "$base" ] && [ -n "${base//0/}" ] && git cat-file -e "$base^{commit}" 2>/dev/null \
-             && ! git diff --name-only "$base"...HEAD -- '*.kicad_sch' | grep -q .; then
+             && git diff --quiet "$base"...HEAD -- '*.kicad_sch'; then
             changed=0
           fi
           if [ "$changed" -eq 0 ] && [ -f "Build/Schematic_$BOARD.pdf" ]; then
@@ -143,23 +192,48 @@ jobs:
 
       - name: 3D renders
         # A failed ERC/DRC must not leave the published pictures stale.
-        if: (success() || failure()) && steps.checkout.outcome == 'success'
+        if: (success() || failure()) && steps.checkout.outcome == 'success' && steps.board_changes.outputs.relevant != 'false'
         run: python3 tools/render_3d.py
 
       - name: Interactive BOM
-        if: (success() || failure()) && steps.checkout.outcome == 'success'
+        if: (success() || failure()) && steps.checkout.outcome == 'success' && steps.board_changes.outputs.relevant != 'false'
         run: |
           set -euo pipefail
           # actions/checkout stamps every file with the checkout time. The
           # iBOM embeds the board file's mtime as its date, so pin it to the
           # board's last commit; otherwise the HTML changes on every run.
           stamp=$(git log -1 --format=%cI -- "$BOARD_DIR/$BOARD.kicad_pcb")
-          touch -d "$stamp" "$BOARD_DIR/$BOARD.kicad_pcb"
-          plugin="$RUNNER_TEMP/ibom"
-          rm -rf "$plugin"
-          git init -q "$plugin"
-          git -C "$plugin" fetch -q --depth 1 https://github.com/openscopeproject/InteractiveHtmlBom.git 363d5df487cb7d9ed34d2e4b3288683835f00dce
-          git -C "$plugin" checkout -q FETCH_HEAD
+          if [ -n "$stamp" ]; then
+            touch -d "$stamp" "$BOARD_DIR/$BOARD.kicad_pcb"
+          else
+            echo "::warning::Could not pin the board mtime from git; leaving it as-is."
+          fi
+          # Clone InteractiveHtmlBom at the pinned commit once and keep it on
+          # the runner: one network fetch fewer per run is one fewer way for
+          # an otherwise-green run to fail. The directory is per repository
+          # and per pin, populated via a temp dir and an atomic move, so
+          # parallel runs cannot poison each other, and the pin is verified
+          # before use.
+          mkdir -p "$HOME/.cache/ibom/${GITHUB_REPOSITORY}"
+          plugin="$HOME/.cache/ibom/${GITHUB_REPOSITORY}/$IBOM_PIN"
+          if [ -d "$plugin/.git" ] && [ "$(git -C "$plugin" rev-parse HEAD 2>/dev/null || true)" = "$IBOM_PIN" ]; then
+            echo "Using the cached InteractiveHtmlBom clone at $IBOM_PIN."
+          else
+            tmp="$(mktemp -d "$HOME/.cache/ibom/${GITHUB_REPOSITORY}/.tmp-XXXXXX")"
+            git init -q "$tmp"
+            git -C "$tmp" fetch -q --depth 1 https://github.com/openscopeproject/InteractiveHtmlBom.git "$IBOM_PIN"
+            git -C "$tmp" checkout -q FETCH_HEAD
+            if mv -T "$tmp" "$plugin" 2>/dev/null; then
+              echo "Cached InteractiveHtmlBom at $IBOM_PIN."
+            else
+              rm -rf "$tmp"
+              echo "Another run populated the cache first; using it."
+            fi
+          fi
+          if [ "$(git -C "$plugin" rev-parse HEAD 2>/dev/null || true)" != "$IBOM_PIN" ]; then
+            echo "::error::The iBOM cache at $plugin is not at the pinned commit."
+            exit 1
+          fi
           INTERACTIVE_HTML_BOM_NO_DISPLAY=1 python3 "$plugin/InteractiveHtmlBom/generate_interactive_bom.py" \
             --no-browser --dest-dir BOM --name-format "$IBOM_NAME" "$BOARD_DIR/$BOARD.kicad_pcb"
 

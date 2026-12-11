@@ -2,13 +2,14 @@
 """Gate for the board CI workflow (Lamoka1-DEV-Brain).
 
 Checks that the workflow has the jobs and steps the board needs, then runs
-the same ERC and DRC the CI job runs. The DEV board has known errors, so the
-gate fails only when a count rises above the baseline. Reports go to a temp
-folder; only reports/gate.xml (ignored) is written.
+the same ERC and DRC the CI job runs. Zero tolerance: any ERC error, DRC error
+or unconnected item fails. Reports go to a temp folder; only reports/gate.xml
+(ignored) is written.
 """
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -21,8 +22,6 @@ WORKFLOW = ROOT / ".github" / "workflows" / "board-checks.yml"
 REPORT = ROOT / "reports" / "gate.xml"
 BOARD_DIR = ROOT / "HARDWARE" / "Kicad files"
 BOARD = "Lamoka1-DEV-board"
-ERC_BASELINE = 6
-DRC_BASELINE = 0
 
 CASES: list[tuple[str, bool, str, float]] = []
 
@@ -34,8 +33,11 @@ def case(name: str, passed: bool, detail: str = "", seconds: float = 0.0) -> Non
 def run(cmd: list[str]) -> tuple[int, str, float]:
     started = time.monotonic()
     try:
+        # Strip AppImage vars from a parent like SourceGit: KiCad would
+        # otherwise look for its kiface libraries under that mount.
+        env = {k: v for k, v in os.environ.items() if k not in ("APPDIR", "APPIMAGE")}
         done = subprocess.run(
-            cmd, cwd=ROOT, capture_output=True, text=True, errors="replace"
+            cmd, cwd=ROOT, capture_output=True, text=True, errors="replace", env=env
         )
         output = (done.stdout or "") + (done.stderr or "")
         return done.returncode, output, time.monotonic() - started
@@ -87,8 +89,6 @@ def check_workflow() -> None:
         ("tools/render_3d.py", "the 3D renders"),
         ("generate_interactive_bom.py", "the iBOM"),
         ("git push origin", "the artifact commit on a push"),
-        ("ERC_BASELINE", "the ERC baseline"),
-        ("DRC_BASELINE", "the DRC baseline"),
     ):
         case(f"the workflow runs {name}", command in steps, command)
 
@@ -107,6 +107,67 @@ def check_workflow() -> None:
     case(
         "fork pull requests still get the hosted render check",
         "fork-check" in jobs,
+    )
+
+    # The board-relevance gate: docs-only pushes skip the KiCad pipeline, but
+    # only when the base is provably usable, nothing board-relevant changed,
+    # and the committed artifacts exist. Everything else runs everything.
+    gate = next((s for s in board.get("steps") or [] if s.get("id") == "board_changes"), {})
+    gate_run = str(gate.get("run") or "")
+    case(
+        "the relevance gate fails open on an unusable base",
+        "cat-file -e" in gate_run and "${base//0/}" in gate_run and "relevant=true" in gate_run,
+        gate_run[:60],
+    )
+    case(
+        "the relevance gate fails open when the diff cannot run",
+        "if ! changed=$(git diff --name-only" in gate_run,
+    )
+    case(
+        "the relevance gate diffs the board sources, tools and workflow",
+        "HARDWARE" in gate_run and "tools" in gate_run
+        and ".github/workflows/board-checks.yml" in gate_run,
+    )
+    case(
+        "the skip requires the committed artifacts to exist",
+        "Build/Schematic_$BOARD.pdf" in gate_run
+        and "$TOP_RENDER" in gate_run
+        and "$IBOM_NAME.html" in gate_run,
+    )
+    for needle, name in (
+        ("kicad-cli sch erc", "ERC"),
+        ("kicad-cli pcb drc", "DRC"),
+        ("kicad-cli sch export pdf", "the schematic render"),
+        ("tools/render_3d.py", "the 3D renders"),
+        ("generate_interactive_bom.py", "the iBOM"),
+    ):
+        step = next((s for s in board.get("steps") or [] if needle in str(s.get("run") or "")), {})
+        case(
+            f"{name} is skipped only when nothing board-relevant changed",
+            "steps.board_changes.outputs.relevant != 'false'" in str(step.get("if") or ""),
+            str(step.get("if") or ""),
+        )
+    sch = next(
+        (s for s in board.get("steps") or [] if "kicad-cli sch export pdf" in str(s.get("run") or "")), {}
+    )
+    case(
+        "the schematic diff cannot keep a stale PDF",
+        "git diff --quiet" in str(sch.get("run") or ""),
+    )
+    commit = next(
+        (s for s in board.get("steps") or [] if "git add -- Images" in str(s.get("run") or "")), {}
+    )
+    case(
+        "the artifact commit step never skips",
+        "board_changes" not in str(commit.get("if") or ""),
+    )
+    ibom = next(
+        (s for s in board.get("steps") or [] if "generate_interactive_bom.py" in str(s.get("run") or "")), {}
+    )
+    ibom_run = str(ibom.get("run") or "")
+    case(
+        "the iBOM clone is cached on the runner and verified against the pin",
+        "IBOM_PIN" in str(doc.get("env") or {}) and "$HOME/.cache" in ibom_run and "rev-parse HEAD" in ibom_run,
     )
 
 
@@ -130,9 +191,9 @@ def check_reports() -> None:
         case("ERC runs", code == 0 and "ERC report" in text, output.strip()[-300:], seconds)
         errors = [line for line in text.splitlines() if "; error" in line]
         case(
-            "ERC has no new errors above the baseline",
-            len(errors) <= ERC_BASELINE,
-            f"{len(errors)} error(s), baseline {ERC_BASELINE}",
+            "ERC has no errors",
+            not errors,
+            f"{len(errors)} error(s)",
         )
 
         drc = tmp_path / "drc.rpt"
@@ -152,9 +213,9 @@ def check_reports() -> None:
         case("DRC runs", code == 0 and "Drc report" in text, output.strip()[-300:], seconds)
         errors = [line for line in text.splitlines() if "; error" in line]
         case(
-            "DRC has no new errors above the baseline",
-            len(errors) <= DRC_BASELINE,
-            f"{len(errors)} error(s), baseline {DRC_BASELINE}",
+            "DRC has no errors",
+            not errors,
+            f"{len(errors)} error(s)",
         )
         case(
             "DRC has no unconnected items",

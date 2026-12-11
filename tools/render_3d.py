@@ -9,19 +9,21 @@ Run by .githooks/pre-commit, but safe to run by hand:
 
 Rule: the top view is the gate. If a fresh top-view render is visually
 identical to the committed one, nothing is written. Otherwise all three
-views are re-rendered and replaced in place.
+views are re-rendered and replaced in place, and the rotating turntable GIF
+frames are rendered too (one frame per step around the board).
 
 The gate always runs. A clean git checkout is not proof that the committed
 renders are current: the board can be committed without them, which is
 exactly the state a CI checkout starts from.
 
 Needs: kicad-cli (KiCad 9+), python3 + Pillow. ~15-20 s for the top-view
-check; ~40 s when all three views need re-rendering.
+check; ~2 min when all three views and the 60 GIF frames need re-rendering.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -38,6 +40,10 @@ IMAGES = REPO / "Images"
 TOP = IMAGES / "lamoka1-dev-brain-render-top.png"
 BOTTOM = IMAGES / "lamoka1-dev-brain-render-bottom.png"
 ISO = IMAGES / "lamoka1-dev-brain-render-iso.png"
+ROTATE = {
+    "light": IMAGES / "lamoka1-dev-brain-render-rotate-light.gif",
+    "dark": IMAGES / "lamoka1-dev-brain-render-rotate-dark.gif",
+}
 
 # --- render settings --------------------------------------------------------
 LONG_EDGE = 1080          # largest image dimension, per user request
@@ -48,6 +54,14 @@ ZOOM_ISO = 1.3
 PRESET = "follow_plot_settings"
 QUALITY = "high"
 ROTATE_ISO = "-45,0,45"
+
+# --- rotating GIF (the README turntable) -------------------------------------
+ROTATE_FRAMES = 60            # one frame per 6 degrees
+ROTATE_CANVAS = (500, 500)    # square: the board sweeps a circle when turning
+ROTATE_ZOOM = 0.85           # fits the diagonal at every angle (verified)
+ROTATE_QUALITY = "basic"     # 60 frames must stay cheap in the pre-commit hook
+ROTATE_DELAY_MS = 70         # ~4.2 s per revolution (~86 deg/s)
+ROTATE_PAD = 10              # pixels of margin around the union of the frames
 
 # Pixels whose strongest channel differs by <= DIFF_FLOOR are ignored as
 # render noise. A change below MIN_CHANGED pixels is not visible to a human.
@@ -75,24 +89,34 @@ def find_kicad_cli() -> str:
     return found
 
 
-def render(out: Path, side: str | None, rotate: str | None) -> None:
-    w, h = dims(TOP_RATIO if side in ("top", "bottom") else ISO_RATIO)
+def run_render(
+    out: Path,
+    width: int,
+    height: int,
+    quality: str,
+    zoom: float,
+    side: str | None = None,
+    rotate: str | None = None,
+) -> None:
     cmd = [
         find_kicad_cli(), "pcb", "render", str(BOARD),
         "-o", str(out),
-        "-w", str(w), "-h", str(h),
-        "--quality", QUALITY,
+        "-w", str(width), "-h", str(height),
+        "--quality", quality,
         "--preset", PRESET,
         "--use-board-stackup-colors",   # black mask + HASL pads, as fabricated
         "--background", "transparent",
-        "--zoom", str(ZOOM_TOP if side in ("top", "bottom") else ZOOM_ISO),
+        "--zoom", str(zoom),
     ]
     if side:
         cmd += ["--side", side]
     if rotate:
         cmd += ["--rotate", rotate]
 
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+    # An AppImage parent (e.g. SourceGit) exports APPDIR/APPIMAGE; KiCad
+    # then looks for its kiface libraries under that mount and fails.
+    env = {k: v for k, v in os.environ.items() if k not in ("APPDIR", "APPIMAGE")}
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900, env=env)
     if proc.returncode != 0 or not out.exists():
         sys.stderr.write(
             "render_3d: kicad-cli failed\n"
@@ -103,10 +127,96 @@ def render(out: Path, side: str | None, rotate: str | None) -> None:
         sys.exit(1)
 
 
+def render(out: Path, side: str | None, rotate: str | None) -> None:
+    w, h = dims(TOP_RATIO if side in ("top", "bottom") else ISO_RATIO)
+    run_render(out, w, h, QUALITY, ZOOM_TOP if side in ("top", "bottom") else ZOOM_ISO, side, rotate)
+
+
 def write_webp(src: Path, dst: Path) -> None:
     """Write the WebP twin the website links to (small, fast first paint)."""
     with Image.open(src) as im:
         im.save(dst, "WEBP", quality=82, method=6)
+
+
+def render_rotation(tmpdir: Path) -> list[Path]:
+    """Render the turntable frames: one full turn in ROTATE_FRAMES steps."""
+    frames = []
+    for i in range(ROTATE_FRAMES):
+        angle = 360 * i / ROTATE_FRAMES
+        out = tmpdir / f"rotate-{i:02d}.png"
+        run_render(
+            out, ROTATE_CANVAS[0], ROTATE_CANVAS[1], ROTATE_QUALITY,
+            ROTATE_ZOOM, rotate=f"-45,{-angle:.1f},45",
+        )
+        frames.append(out)
+    return frames
+
+
+def build_rotation_gif(frames: list[Path]) -> None:
+    """Assemble the frames into transparent light/dark README turntable GIFs.
+
+    Both outputs share identical transparent artwork (mirroring the header's
+    dark/light pair); the README picture element picks by color scheme.
+    """
+    union = None
+    for path in frames:
+        with Image.open(path) as im:
+            box = im.convert("RGBA").getchannel("A").getbbox()
+        if box is None:
+            continue
+        union = box if union is None else (
+            min(union[0], box[0]), min(union[1], box[1]),
+            max(union[2], box[2]), max(union[3], box[3]),
+        )
+    with Image.open(frames[0]) as im:
+        width, height = im.size
+    crop = (
+        max(0, union[0] - ROTATE_PAD), max(0, union[1] - ROTATE_PAD),
+        min(width, union[2] + ROTATE_PAD), min(height, union[3] + ROTATE_PAD),
+    )
+
+    # Crop, then threshold alpha to a hard edge so anti-aliased fringe pixels
+    # do not survive as semi-transparent halos on either light or dark pages.
+    rgba_frames = []
+    trans_masks = []
+    for path in frames:
+        with Image.open(path) as im:
+            im = im.convert("RGBA").crop(crop)
+        r, g, b, a = im.split()
+        a_bin = a.point(lambda p: 255 if p >= 128 else 0)
+        rgba_frames.append(Image.merge("RGBA", (r, g, b, a_bin)))
+        # 255 where the pixel must become transparent in the GIF.
+        trans_masks.append(a.point(lambda p: 0 if p >= 128 else 255))
+
+    # Build one shared palette (255 colors + 1 transparent index) from all
+    # frames so the color table stays stable across the whole turntable.
+    rgb_frames = [im.convert("RGB") for im in rgba_frames]
+    strip = Image.new("RGB", (rgb_frames[0].width, rgb_frames[0].height * len(rgb_frames)))
+    for i, frame in enumerate(rgb_frames):
+        strip.paste(frame, (0, i * frame.height))
+    master = strip.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = master.getpalette()[: 255 * 3]
+    if len(pal) < 255 * 3:
+        pal.extend([0] * (255 * 3 - len(pal)))
+    # Index 255 is reserved for transparency; give it a sentinel RGB that no
+    # board pixel will match so remapping never assigns it to opaque pixels.
+    pal.extend([255, 0, 255])
+    palette = Image.new("P", (1, 1))
+    palette.putpalette(pal)
+
+    gif = []
+    for rgb, mask in zip(rgb_frames, trans_masks):
+        frame = rgb.quantize(palette=palette, dither=Image.Dither.NONE)
+        frame.paste(255, mask)
+        frame.info["transparency"] = 255
+        gif.append(frame)
+
+    for dst in ROTATE.values():
+        gif[0].save(
+            dst, save_all=True, append_images=gif[1:], duration=ROTATE_DELAY_MS,
+            loop=0, disposal=2, transparency=255,
+        )
+        print(f"render_3d: wrote {dst.relative_to(REPO)} ({dst.stat().st_size // 1024} KiB)")
 
 
 def changed(a: Path, b: Path) -> bool:
@@ -126,6 +236,7 @@ def prune_orphans() -> None:
     """Delete tracked render images this script no longer produces."""
     keep = {p.name for p in (TOP, BOTTOM, ISO)}
     keep |= {p.with_suffix(".webp").name for p in (TOP, BOTTOM, ISO)}
+    keep |= {p.name for p in ROTATE.values()}
     proc = subprocess.run(
         ["git", "ls-files", "--", str(IMAGES)],
         cwd=REPO, capture_output=True, text=True,
@@ -221,6 +332,8 @@ def main() -> int:
         new_iso = tmpdir / "iso.png"
         render(new_bottom, "bottom", None)
         render(new_iso, None, ROTATE_ISO)
+        print("render_3d: rendering rotation frames...", flush=True)
+        build_rotation_gif(render_rotation(tmpdir))
 
         for src, dst in ((new_top, TOP), (new_bottom, BOTTOM), (new_iso, ISO)):
             dst.parent.mkdir(parents=True, exist_ok=True)

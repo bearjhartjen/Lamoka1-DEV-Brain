@@ -14,10 +14,10 @@ A fork pull request never touches the laptop. Fork PRs run only the hosted `fork
 
 `.github/workflows/board-checks.yml`, job `board`:
 
-1. **ERC** — `kicad-cli sch erc --severity-all --output reports/erc.rpt`. The baseline is **6** ERC errors, so the job fails only when the count rises above it.
-2. **DRC** — `kicad-cli pcb drc --severity-all --refill-zones --output reports/drc.rpt`. The baseline is **3**; the job fails above it and on any unconnected item. `--refill-zones` stops a stale zone fill from turning one real clearance into hundreds.
+1. **ERC** — `kicad-cli sch erc --severity-all --output reports/erc.rpt`. Zero tolerance: any ERC error fails the job.
+2. **DRC** — `kicad-cli pcb drc --severity-all --refill-zones --output reports/drc.rpt`. Zero tolerance: any DRC error or unconnected item fails the job. `--refill-zones` stops a stale zone fill from turning one real clearance into hundreds.
 3. **Schematic PDF** — re-exported to `Build/Schematic_Lamoka1-DEV-board.pdf` only when a `.kicad_sch` changed or the PDF is missing.
-4. **3D renders** — `python3 tools/render_3d.py`. The top-view gate always runs (a clean checkout does not prove the committed pictures are current) and writes all three views only when the top view really changed.
+4. **3D renders** — `python3 tools/render_3d.py`. The top-view gate always runs (a clean checkout does not prove the committed pictures are current) and writes all three views only when the top view really changed. It then renders the 60 turntable frames and assembles the light/dark rotating GIFs the README shows.
 5. **Interactive BOM** — clones InteractiveHtmlBom at a pinned commit and regenerates the existing `HARDWARE/Kicad files/BOM/Lamoka1-DEV-Brain.html` headlessly, in place.
 
 ## Push vs pull request
@@ -26,9 +26,9 @@ A fork pull request never touches the laptop. Fork PRs run only the hosted `fork
 - **Pull request from a branch in this repo**: the job regenerates the same files and **fails** if they differ from what was committed, printing the command to run.
 - **Fork pull request**: hosted file check only (security: fork code must not run on the laptop).
 
-## The error baseline
+## Zero tolerance
 
-The baseline is 6 ERC and 0 DRC errors, so CI catches regressions above those counts. The full reports are always uploaded, so the known errors stay visible. When you fix some of them, lower `ERC_BASELINE` / `DRC_BASELINE` in `.github/workflows/board-checks.yml` and `tools/ci_gate.py` to match.
+There is no baseline: any ERC error, DRC error or unconnected item fails the job, in CI and in `tools/ci_gate.py`. The board has known ERC errors, so expect the job to stay red until they are fixed. The full reports are always uploaded, so every item stays visible.
 
 ## Run the checks yourself
 
