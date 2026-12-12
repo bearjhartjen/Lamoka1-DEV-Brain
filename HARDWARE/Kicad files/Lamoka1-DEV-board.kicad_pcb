@@ -6879,7 +6879,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 90)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -12731,13 +12731,13 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/components/3dmodels/USB-C_SMD-TYPE-C-31-M-12_1.step"
 			(offset
-				(xyz 0 -1.575 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -13747,6 +13747,17 @@
 				(prefer_zone_connections yes)
 			)
 			(uuid "63818d53-8452-4701-8f95-d9a06c0b552b")
+		)
+		(model "${KIPRJMOD}/components/3dmodels/PinHeader_1x13_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -17040,13 +17051,13 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/components/3dmodels/SOT-223.step"
 			(offset
-				(xyz 0 0.0252 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 270)
+				(xyz 0 0 0)
 			)
 		)
 	)

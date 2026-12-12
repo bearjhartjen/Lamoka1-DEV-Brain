@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "components") (type "KiCad") (uri "${KIPRJMOD}/libraries/footprints/components") (options "") (descr "Project component footprints (Dev-Brain)"))
+	(lib (name "Pads") (type "KiCad") (uri "${KIPRJMOD}/libraries/footprints/Pads") (options "") (descr "Tomachie test point footprints"))
+)

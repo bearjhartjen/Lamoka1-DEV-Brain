@@ -1,0 +1,16 @@
+{
+  "note": "Known pre-existing ERC/DRC errors. CI fails only on errors not listed here. Delete a line when its violation is fixed. Regenerate with: python3 tools/ci_baseline_check.py write",
+  "erc": {
+    "errors": [
+      "error|pin_to_pin|Symbol U2 Pin 2 [VOUT, Output, Line];;Symbol U2 Pin 4 [VOUT, Output, Line]",
+      "error|power_pin_not_driven|Symbol D1 Pin 1 [VDD, Power input, Line]",
+      "error|power_pin_not_driven|Symbol U1 Pin 1 [IOVDD, Power input, Line]",
+      "error|power_pin_not_driven|Symbol U1 Pin 46 [VREG_AVDD, Power input, Line]",
+      "error|power_pin_not_driven|Symbol U1 Pin 47 [VREG_PGND, Power input, Line]",
+      "error|power_pin_not_driven|Symbol U1 Pin 6 [DVDD, Power input, Line]"
+    ]
+  },
+  "drc": {
+    "errors": []
+  }
+}
