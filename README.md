@@ -20,13 +20,13 @@
 
 ## Brief overview 
 
-The Lamoka1-DEV-Brain was created to establish a baseline of seeing what we can create. It is simply a development board, no fancy bells or whistles. We will work on improving the dev brain line to make an awesome, barebones, transparent development interface
+The Lamoka1-DEV-Brain was created to establish a baseline of creation capabillity. It is simply a development board, no fancy bells or whistles. We will work on improving the dev brain line to make an awesome, barebones, transparent development interface
 
 
 
 ## Status 
 
-Lamoka1-DEV-Brain-R1 has been verified and even passed a [test](TESTS.md). Future dev brains will feature major/minor versioning markers on the silkscreen that correspond to Github releases
+Lamoka1-DEV-Brain-R1 has been verified and even passed a [test](TESTS.md). Future dev brains will feature major/minor versioning [markers](Images/Versioning-silkscreen.png) on the silkscreen that correspond to Github releases. You can find out wether or not the current kicad files are in development or not by [this](Images/Not-finished-marker.png) indicator on the silkscreen
 
 
 
@@ -44,7 +44,7 @@ We have released an [ordering guide](https://flamingoandcactus.com/lamoka1-dev-b
 
 ## Bill of materials
 
-To view our full list of components for the Lamoka1-DEV-Brian-R1 unit, check out our [CSV file](HARDWARE/Kicad%20files/Lamoka1-DEV-board.csv), or the [interactive BOM](https://htmlpreview.github.io/?https://raw.githubusercontent.com/bearjhartjen/Lamoka1-DEV-Brain/master/HARDWARE/Kicad%20files/BOM/Lamoka1-DEV-Brain.html)
+To view our full list of components for the Lamoka1-DEV-Brain-R1 unit, check out our [CSV file](HARDWARE/Kicad%20files/Lamoka1-DEV-board.csv), or the [interactive BOM](https://htmlpreview.github.io/?https://raw.githubusercontent.com/bearjhartjen/Lamoka1-DEV-Brain/master/HARDWARE/Kicad%20files/BOM/Lamoka1-DEV-Brain.html)
 
 
 
@@ -57,6 +57,14 @@ All Kicad files are included in this repository [here](HARDWARE/Kicad%20files)
 ## Safety 
 
 To the best of our knowledge and review, everything we explicitly release as a working unit (Lamoka1-DEV-Brain-R1 is a working unit), is free from dangerous or hazardous properties, with that being said, we do encourage users to conduct their own verification
+
+
+
+## Certification
+
+The Lamoka1-DEV-Brain is certified open source hardware by the [Open Source Hardware Association](https://certification.oshwa.org/) (OSHWA) under UID **US002890**. Certification records for all certified projects are public in the [certified projects directory](https://certification.oshwa.org/list.html).
+
+Our versioning policy: minor revisions keep this certification and update the documentation in this repository, with each release tagged in git so the documentation for older versions stays available. Major versions are registered with OSHWA as new certified versions with their own UID and documentation. Certification is renewed with OSHWA annually.
 
 
 
