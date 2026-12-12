@@ -12,11 +12,14 @@ Conventions (verified against KiCad 10.0.8 rendering):
     rotate (0,0,0) -- the geometry itself carries the orientation.
 
 Requires: build123d  (pip install build123d)
-Usage:    python3 tools/generate_3d_models.py
+Usage:    python3 tools/generate_3d_models.py [substring ...]
+          With arguments, only models whose filename contains one of the
+          substrings are (re)generated; the rest are left untouched.
 Output:   HARDWARE/Kicad files/components/3dmodels/*.step
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from build123d import Align, Box, Cylinder, Pos, Rot, export_step
@@ -56,6 +59,7 @@ def save(name, shape):
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    only = [a.lower() for a in sys.argv[1:]]
     models = []
 
     # --- Chip passives (footprint sizes are the package codes) -------------
@@ -158,7 +162,19 @@ def main() -> None:
         parts.append(box(0, -i * 2.54, -3.0, 0.64, 0.64, 11.38))
     models.append(("PinHeader_1x13_P2.54mm_Vertical.step", union(*parts)))
 
+    # --- Kemet T491 case B tantalum (C22): 3.5 x 2.8 x 1.9 ------------------
+    # KEMET T491 datasheet, case B / 3528-21: L 3.5, W 2.8, H 1.9 (nominal).
+    # Footprint pads at fp x = +/-1.54 (pad 1 at -X = anode). Raised stripe
+    # on top at the pad-1 end marks polarity.
+    parts = [box(0, 0, 0, 3.5, 2.8, 1.9)]
+    for sx in (-1, 1):
+        parts.append(box(sx * 1.55, 0, 0, 0.4, 2.8, 0.45))
+    parts.append(box(-1.35, 0, 1.9, 0.35, 2.2, 0.06))
+    models.append(("CP_EIA-3528-21_Kemet-B.step", union(*parts)))
+
     for name, shape in models:
+        if only and not any(s in name.lower() for s in only):
+            continue
         save(name, shape)
 
 
