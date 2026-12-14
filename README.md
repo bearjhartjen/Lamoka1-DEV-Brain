@@ -26,13 +26,13 @@ The Lamoka1-DEV-Brain was created to establish a baseline of creation capabillit
 
 ## Status 
 
-Lamoka1-DEV-Brain-R1 has been verified and even passed a [test](TESTS.md). Future dev brains will feature major/minor versioning [markers](Images/Versioning-silkscreen.png) on the silkscreen that correspond to Github releases. You can find out wether or not the current kicad files are in development or not by [this](Images/Not-finished-marker.png) indicator on the silkscreen
+Lamoka1-DEV-Brain-R1 has been verified and even passed a [test](TESTS.md). Future dev brains will feature major/minor versioning [markers](Images/Versioning-silkscreen.png) on the silkscreen that correspond to Github releases. You can find out wether or not the current kicad files are in development or not by [this](Images/Not-finished-marker.png) indicator on the silkscreen. For more information on our how we version our products, head [here](https://flamingoandcactus.com/versioning.html)
 
 
 
 ## Features
 
-The biggest thing we can say about this unit is that it's built off of the RP2354A, other than that, it has a 13 pin header with GPIO access, a button for interface, ten addresable RGB LEDs, also for interface, and a USB-C port for its sole supply of power and firmware flashing/data access
+The biggest thing we can say about this unit is that it's built off of the RP2354A, other than that, it has a 13 pin header with GPIO access, a push button for interface, ten addresable RGB LEDs, also for interface, and a USB-C port for its sole supply of power and firmware flashing/data access
 
 
 

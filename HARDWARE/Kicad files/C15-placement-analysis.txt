@@ -1,0 +1,22 @@
+C15 (CL10A475KP8NNNC, 4.7uF Samsung 0603) VREG_OUT decoupling capacitor.
+
+EXACT POSITIONS (from board Kicad PCB):
+- C15 Pad 1 [/1V1]: (174.3500, 93.9853) mm on F.Cu
+- C15 Pad 2 [/VREG_GND]: (174.3500, 95.5347) mm on F.Cu
+- U1 (RP2354A/QFN-60): footprint at (156.35, 95.20) mm, 90° rotation
+- U1 Pad 50 [/1V1]: (152.9000, 94.0000) mm on F.Cu
+- U1 Pad 23 [/VREG_GND]: (159.8000, 95.2000) mm on F.Cu
+
+CURRENT DISTANCE: C15 to U1 ~21.45 mm (Pad 1→Pad 50) — far too per RP2350 datasheet.
+
+TARGET per RP2350 §6.3.8 (p.409-412):
+- COUT must be placed between VREG_VIN and VREG_PGND **as close to the pins as practically possible**
+- "COUT is critical for regulator performance and EMI. It must be placed between VREG_VIN and VREG_PGND as close to the pins as practically possible"
+- A second 4.7μF on VOUT should be on the bottom edge of the package (DVDD pin 23), **don't place near LX/COUT**
+- CIN needs its own separate GND via/low-impedance path back to RP2350 GND pad
+
+TARGET PLACEMENT: Relocate C15 to F.Cu layer adjacent to U1, ideally within 2-3mm of U1 Pad 50 (1V1) at (152.9, 94.0) or U1 Pad 23 (VREG_GND) at (159.8, 95.2). Orientation: C15 pads aligned with U1 net connections (pad 1→1V1, pad 2→VREG_GND). Max dist: <5mm from U1 pins.
+
+CITE:
+- RP2350 §6.3.8 "External components and PCB layout requirements", p.409-412: "COUT is critical for regulator performance and EMI. It must be placed between VREG_VIN and VREG_PGND as close to the pins as practically possible." https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf §6.3.8
+- Samsung CL10A475KP8NNNC 4.7uF 10V X7R 0603 capacitor (BOM reference, footprint CAP_0603_CL10A_1P6XP8_SAM)

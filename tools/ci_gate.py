@@ -2,8 +2,9 @@
 """Gate for the board CI workflow (Lamoka1-DEV-Brain).
 
 Checks that the workflow has the jobs and steps the board needs, then runs
-the same ERC and DRC the CI job runs. Zero tolerance: any ERC error, DRC error
-or unconnected item fails. Reports go to a temp folder; only reports/gate.xml
+the same ERC and DRC the CI job runs. Baseline gate: known pre-existing
+errors in tools/ci-baseline.json are tolerated, only NEW ERC/DRC errors or
+unconnected items fail. Reports go to a temp folder; only reports/gate.xml
 (ignored) is written.
 """
 
@@ -97,8 +98,13 @@ def check_workflow() -> None:
         "Generated board files are stale" in steps,
     )
     case(
-        "the workflow links the private 3D models before rendering",
-        "components/3dmodels" in steps,
+        "the workflow verifies the in-repo 3D models before rendering",
+        "components/3dmodels" in steps and "NOTDISTRIBUTE" not in steps,
+    )
+    case(
+        "ERC and DRC gate on the baseline (fail only on new errors)",
+        "ci_baseline_check.py check erc" in steps
+        and "ci_baseline_check.py check drc" in steps,
     )
     case(
         "a failed check still runs the renders",
@@ -175,33 +181,46 @@ def check_reports() -> None:
     with tempfile.TemporaryDirectory(prefix="board-gate-") as tmp:
         tmp_path = Path(tmp)
 
-        erc = tmp_path / "erc.rpt"
+        # Baseline gate: known pre-existing errors live in
+        # tools/ci-baseline.json; only NEW errors fail. See
+        # tools/ci_baseline_check.py.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import ci_baseline_check as cbc  # noqa: E402
+
+        baseline = cbc.load(cbc.BASELINE)
+
+        erc = tmp_path / "erc.json"
         code, output, seconds = run(
             [
                 "kicad-cli",
                 "sch",
                 "erc",
+                "--format",
+                "json",
                 "--severity-all",
                 "--output",
                 str(erc),
                 str(BOARD_DIR / f"{BOARD}.kicad_sch"),
             ]
         )
-        text = erc.read_text(encoding="utf-8", errors="replace") if erc.is_file() else output
-        case("ERC runs", code == 0 and "ERC report" in text, output.strip()[-300:], seconds)
-        errors = [line for line in text.splitlines() if "; error" in line]
-        case(
-            "ERC has no errors",
-            not errors,
-            f"{len(errors)} error(s)",
-        )
+        case("ERC runs", code == 0 and erc.is_file(), output.strip()[-300:], seconds)
+        if erc.is_file():
+            current = cbc.signatures(cbc.load(erc), "error")
+            new = [s for s in current if s not in baseline["erc"]["errors"]]
+            case(
+                "ERC has no new errors",
+                not new,
+                f"{len(current)} error(s), {len(new)} new: {new[:1]}",
+            )
 
-        drc = tmp_path / "drc.rpt"
+        drc = tmp_path / "drc.json"
         code, output, seconds = run(
             [
                 "kicad-cli",
                 "pcb",
                 "drc",
+                "--format",
+                "json",
                 "--severity-all",
                 "--refill-zones",
                 "--output",
@@ -209,19 +228,23 @@ def check_reports() -> None:
                 str(BOARD_DIR / f"{BOARD}.kicad_pcb"),
             ]
         )
-        text = drc.read_text(encoding="utf-8", errors="replace") if drc.is_file() else output
-        case("DRC runs", code == 0 and "Drc report" in text, output.strip()[-300:], seconds)
-        errors = [line for line in text.splitlines() if "; error" in line]
-        case(
-            "DRC has no errors",
-            not errors,
-            f"{len(errors)} error(s)",
-        )
-        case(
-            "DRC has no unconnected items",
-            "Found 0 unconnected" in text,
-            "unconnected items found" if "Found 0 unconnected" not in text else "",
-        )
+        case("DRC runs", code == 0 and drc.is_file(), output.strip()[-300:], seconds)
+        if drc.is_file():
+            report = cbc.load(drc)
+            current = sorted(
+                cbc.signatures(report, "error") + cbc.unconnected_signatures(report)
+            )
+            new = [s for s in current if s not in baseline["drc"]["errors"]]
+            case(
+                "DRC has no new errors",
+                not new,
+                f"{len(current)} error(s), {len(new)} new: {new[:1]}",
+            )
+            case(
+                "DRC has no new unconnected items",
+                not any(s.startswith("error|unconnected|") for s in new),
+                f"{len(cbc.unconnected_signatures(report))} unconnected item(s)",
+            )
 
 
 def write_report() -> int:

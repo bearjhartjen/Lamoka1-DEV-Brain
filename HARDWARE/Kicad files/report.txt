@@ -1,0 +1,112 @@
+Info: Processing symbol 'R2:components:RC0603N_YAG'.
+Info: Processing symbol 'R8:components:RES_CRCW_0603'.
+Info: Processing symbol 'C17:components:CAP_0402_SAM'.
+Info: Processing symbol 'C18:components:CAP_0402_SAM'.
+Info: Processing symbol 'C19:components:CAP_0402_SAM'.
+Info: Processing symbol 'C20:components:C_0402_1005Metric'.
+Info: Processing symbol 'R6:components:R_0603_1608Metric'.
+Info: Processing symbol 'C21:components:C_0402_1005Metric'.
+Info: Processing symbol 'C22:components:CP_EIA-3528-21_Kemet-B'.
+Info: Processing symbol 'R5:components:R_0603_1608Metric'.
+Info: Processing symbol 'R4:components:R_0603_1608Metric'.
+Info: Processing symbol 'D1:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'R3:components:RC0603N_YAG'.
+Info: Processing symbol 'D2:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'D3:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'R7:components:RC0402N_PAN'.
+Info: Processing symbol 'D4:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'C1:components:CAP_0402_SAM'.
+Info: Processing symbol 'D5:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'D6:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'R1:components:R_0603_1608Metric'.
+Info: Processing symbol 'D7:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'D8:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'NT1:components:NetTie-2_SMD_Pad0.5mm'.
+Info: Processing symbol 'D9:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'D10:components:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'.
+Info: Processing symbol 'LOGO1:components:OSHW-Certification-Mark-Stacked_12x10mm_SilkScreen-US002890'.
+Info: Processing symbol 'J1:components:PinHeader_1x13_P2.54mm_Vertical'.
+Info: Processing symbol 'J3:components:USB_C_Receptacle_HRO_TYPE-C-31-M-12'.
+Info: Processing symbol 'L1:components:AOTAB201610S3R3101T'.
+Info: Processing symbol 'C4:components:CAP_0402_SAM'.
+Info: Processing symbol 'C6:components:CAP_0402_SAM'.
+Info: Processing symbol 'U2:components:SOT-223_UMW'.
+Info: Processing symbol 'C7:components:CAP_0402_SAM'.
+Info: Processing symbol 'C8:components:CAP_0402_SAM'.
+Info: Processing symbol 'U1:components:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm'.
+Info: Processing symbol 'C9:components:CAP_0402_SAM'.
+Info: Processing symbol 'C16:components:CAP_0603_CL10A_1P6XP8_SAM'.
+Info: Processing symbol 'C5:components:CAP_0402_SAM'.
+Info: Processing symbol 'C10:components:CAP_0402_SAM'.
+Info: Processing symbol 'SW1:components:SW_PTS636_CNK'.
+Info: Processing symbol 'U3:components:SOT-23-5'.
+Info: Processing symbol 'C11:components:C_1206_3216Metric'.
+Info: Processing symbol 'C12:components:CAP_CL_05_SAM'.
+Info: Processing symbol 'R11:components:RC0402N_PAN'.
+Info: Processing symbol 'C13:components:CAP_CL_05_SAM'.
+Info: Processing symbol 'C3:components:CAP_0402_SAM'.
+Info: Processing symbol 'X1:components:ABM8-272-T3_ABR'.
+Info: Processing symbol 'C14:components:CAP_0603_CL10A_1P6XP8_SAM'.
+Info: Processing symbol 'R9:components:RES_CRCW_0603'.
+Info: Processing symbol 'C2:components:CAP_0402_SAM'.
+Info: Processing symbol 'C15:components:CAP_0603_CL10A_1P6XP8_SAM'.
+Updated LOGO1 fields.
+Updated R2 fields.
+Updated U3 fields.
+Updated L1 fields.
+Updated NT1 fields.
+Updated U2 fields.
+Updated X1 fields.
+Updated R1 fields.
+Updated U1 fields.
+Updated SW1 fields.
+Updated R3 fields.
+Updated R4 fields.
+Updated R11 fields.
+Updated R5 fields.
+Updated R9 fields.
+Updated R6 fields.
+Updated D4 fields.
+Updated R7 fields.
+Updated R8 fields.
+Updated C9 fields.
+Updated C18 fields.
+Updated C17 fields.
+Updated C16 fields.
+Updated C15 fields.
+Updated C14 fields.
+Updated C13 fields.
+Updated C12 fields.
+Updated C11 fields.
+Updated C10 fields.
+Updated C19 fields.
+Updated C8 fields.
+Updated C7 fields.
+Updated C6 fields.
+Updated C5 fields.
+Updated C4 fields.
+Updated C3 fields.
+Updated C2 fields.
+Updated C1 fields.
+Updated C20 fields.
+Updated J3 fields.
+Updated J1 fields.
+Updated D10 fields.
+Updated D9 fields.
+Updated D8 fields.
+Updated D7 fields.
+Updated D6 fields.
+Updated D5 fields.
+Updated D3 fields.
+Updated D2 fields.
+Updated D1 fields.
+Updated C22 unit metadata.
+Updated C22 footprint filters to 'CP_*'.
+Removed C22 footprint fields not in symbol.
+Updated C22 fields.
+Updated C21 fields.
+Warning: No net found for component J3 pad A8 (no pin A8 in symbol).
+Warning: No net found for component J3 pad B8 (no pin B8 in symbol).
+
+
+Info: Total warnings: 2, errors: 0.

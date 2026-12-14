@@ -216,17 +216,17 @@ Kicad files/**/*.3mf
 # END LAMOKA KICAD PRIVATE FILES
 
 
-# Ignore all component library files (footprints, symbols, 3D models)
+# Project-local libraries and 3D models are tracked so a fresh clone works
+# anywhere: sym/fp-lib-table point at ${KIPRJMOD}/libraries/..., and every
+# footprint model resolves to ${KIPRJMOD}/components/3dmodels/...
 HARDWARE/Kicad files/components/*
 !HARDWARE/Kicad files/components/3dmodels/
 !HARDWARE/Kicad files/components/3dmodels/**
-HARDWARE/Kicad files/fp-lib-table
-HARDWARE/Kicad files/sym-lib-table
 HARDWARE/Kicad files/*.kicad_sym
 HARDWARE/Kicad files/*.kicad_mod
 HARDWARE/Kicad files/*.pretty/
-HARDWARE/Kicad files/**/*.kicad_sym
-HARDWARE/Kicad files/**/*.kicad_mod
+HARDWARE/Kicad files/libraries/**/*.step
+HARDWARE/Kicad files/libraries/**/*.stp
 
 # CI gate report (beehest); never commit it
 reports/
