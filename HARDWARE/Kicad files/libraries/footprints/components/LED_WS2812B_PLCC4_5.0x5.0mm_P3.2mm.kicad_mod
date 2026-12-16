@@ -277,7 +277,7 @@
 		(roundrect_rratio 0.1)
 		(uuid "e6e3b1bc-4064-4031-9b80-d1df61337d0a")
 	)
-	(model "${KIPRJMOD}/components/3dmodels/LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm.step"
+	(model "${KIPRJMOD}/components/3dmodels/LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm.wrl"
 		(offset
 			(xyz 0 0 0)
 		)

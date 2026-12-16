@@ -4,10 +4,13 @@ name: Board checks
 # render tooling live there). Everything the checks need is tracked in this
 # repo: project-local symbol/footprint libraries under
 # HARDWARE/Kicad files/libraries/ (via sym-lib-table / fp-lib-table with
-# ${KIPRJMOD} paths). 3D models are official KiCad library parts referenced
-# through ${KICAD10_3DMODEL_DIR} (the installed kicad-packages3d). A fresh
-# clone anywhere runs the same ERC/DRC/renders; no machine-local paths are
-# involved beyond the standard KiCad installation.
+# ${KIPRJMOD} paths). 3D models are vendored in-repo under
+# HARDWARE/Kicad files/components/3dmodels/ and referenced through
+# ${KIPRJMOD} (CC BY-SA 4.0 KiCad library parts, kept separate from this
+# repo's CERN-OHL-W/GPL licenses; the WS2812B VRML is an original model
+# from tools/make_led_model.py). A fresh clone anywhere runs the same
+# ERC/DRC/renders; no machine-local paths are involved and the installed
+# kicad-packages3d is no longer needed.
 #
 # A fork pull request never gets the self-hosted runner: that would run
 # untrusted code on the laptop. Fork PRs keep the hosted render-follow
@@ -112,8 +115,9 @@ jobs:
         run: |
           set -euo pipefail
           # Every (model ...) in the board must resolve to an existing file:
-          # official KiCad models come from ${KICAD10_3DMODEL_DIR} (the
-          # installed kicad-packages3d), project-local ones from ${KIPRJMOD}.
+          # all board models are vendored in-repo and resolve through
+          # ${KIPRJMOD}/components/3dmodels; ${KICAD10_3DMODEL_DIR} is only
+          # kept as a fallback for older refs.
           # A missing model would make the 3D renderer refuse to render,
           # so fail here first.
           sys3d="${KICAD10_3DMODEL_DIR:-/usr/share/kicad/3dmodels}"

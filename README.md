@@ -20,19 +20,19 @@
 
 ## Brief overview 
 
-The Lamoka1-DEV-Brain was created to establish a baseline of creation capabillity. It is simply a development board, no fancy bells or whistles. We will work on improving the dev brain line to make an awesome, barebones, transparent development interface
+The Lamoka1-DEV-Brain was created to establish a baseline of creation capability. It is simply a development board, no fancy bells or whistles. We will work on improving the dev brain line to make an awesome, barebones, transparent development interface
 
 
 
 ## Status 
 
-Lamoka1-DEV-Brain-R1 has been verified and even passed a [test](TESTS.md). Future dev brains will feature major/minor versioning [markers](Images/Versioning-silkscreen.png) on the silkscreen that correspond to Github releases. You can find out wether or not the current kicad files are in development or not by [this](Images/Not-finished-marker.png) indicator on the silkscreen. For more information on our how we version our products, head [here](https://flamingoandcactus.com/versioning.html)
+Lamoka1-DEV-Brain-R1 has been verified and even passed a [test](TESTS.md). We have laid on version 1.1 (Rev1.0/R1), it still needs to be physically tested, and the layout shall be reviewed some more. Untested products will get [this](Images/Untested-marker.png) silkscreen marker. Future dev brains will feature major/minor versioning [markers](Images/Versioning-silkscreen.png) on the silkscreen that correspond to GitHub releases. You can find out whether or not the current KiCad files are in development or not by [this](Images/Not-finished-marker.png) indicator on the silkscreen. For more information on how we version our products, head [here](https://flamingoandcactus.com/versioning.html)
 
 
 
 ## Features
 
-The biggest thing we can say about this unit is that it's built off of the RP2354A, other than that, it has a 13 pin header with GPIO access, a push button for interface, ten addresable RGB LEDs, also for interface, and a USB-C port for its sole supply of power and firmware flashing/data access
+The biggest thing we can say about this unit is that it's built off of the RP2354A, other than that, it has a 13 pin header with GPIO access, a push button for interface, ten addressable RGB LEDs, also for interface, and a USB-C port for its sole supply of power and firmware flashing/data access
 
 
 
@@ -50,7 +50,7 @@ To view our full list of components for the Lamoka1-DEV-Brain-R1 unit, check out
 
 ## Design files 
 
-All Kicad files are included in this repository [here](HARDWARE/Kicad%20files)
+All KiCad files are included in this repository [here](HARDWARE/Kicad%20files)
 
 
 
@@ -60,11 +60,24 @@ To the best of our knowledge and review, everything we explicitly release as a w
 
 
 
-## Certification
+## Software support
 
-The Lamoka1-DEV-Brain is certified open source hardware by the [Open Source Hardware Association](https://certification.oshwa.org/) (OSHWA) under UID **US002890**. Certification records for all certified projects are public in the [certified projects directory](https://certification.oshwa.org/list.html).
+### Supported languages
 
-Our versioning policy: minor revisions keep this certification and update the documentation in this repository, with each release tagged in git so the documentation for older versions stays available. Major versions are registered with OSHWA as new certified versions with their own UID and documentation. Certification is renewed with OSHWA annually.
+- C++ (Arduino framework, `.ino` sketches)
+
+### Supported architectures
+
+- ARM Cortex-M33 (RP2354A) — [V1.8-ARM](SOFTWARE/Portal%20Interface%20Engine/V1.8-ARM.ino)
+- RISC-V Hazard3 (RP2354A) — [V1.8-RISC-V](SOFTWARE/Portal%20Interface%20Engine/V1.8-RISC-V.ino)
+
+
+
+## Certification 
+
+The Lamoka1-DEV-Brain has been certified by the [Open Source Hardware Association](https://certification.oshwa.org/) (OSHWA) under [UID US002890](https://certification.oshwa.org/list.html)
+
+For certified products, we use the same major/minor versioning methods explained [here.](https://flamingoandcactus.com/versioning.html) Major revisions are re-certified, and minor versions are kept under the last certification, documentation may change slightly while under the same UID. This allows us to keep developing and improving. This is our best judgement after viewing the [OSHWA FAQ](https://certification.oshwa.org/basics/faq.html)
 
 
 
@@ -76,6 +89,16 @@ This repository and all applicable contents are licensed under the [CERN-OHL-W-2
 
 ## Contact
 
-This repository is managed by Flamingo & Cactus group, an organization dedicated to providing optimal and just experiences to as many people possible. You can contact us at Flamingoncactusgroup@gmail.com, or head to our [website](https://flamingoandcactus.com/contact.html) and fill out a contact form on there. Both will end up in our inbox and will be viewed within a week
+This repository is managed by Flamingo & Cactus group, an organization dedicated to providing optimal and just experiences to as many people as possible. You can contact us at Flamingoncactusgroup@gmail.com, or head to our [website](https://flamingoandcactus.com/contact.html) and fill out a contact form on there. Both will end up in our inbox and will be viewed within a week
+
+
+
+---
+
+<div align="center">
+
+[![RepoGrade report](https://img.shields.io/badge/RepoGrade-report-blue.svg)](https://repo-grade.com/report/bearjhartjen/Lamoka1-DEV-Brain)
+
+</div>
 
 

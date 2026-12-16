@@ -1,90 +1,10 @@
 ** Drc report for Lamoka1-DEV-board.kicad_pcb **
-** Created on 2026-12-14T07:20:51 **
+** Created on 2026-12-15T17:45:26 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
 
-** Found 20 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-    @(136.6400 mm, 90.2300 mm): Zone 'Ground' [GND] on F.Cu and B.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(176.5232 mm, 103.0768 mm): Teardrop [/5V] on F.Cu
-    @(144.4400 mm, 86.7400 mm): Zone '5V_1' [/5V] on F.Cu and B.Cu, priority 2
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(152.9000 mm, 94.0000 mm): Track [/1V1] on F.Cu, length 2.1438 mm
-    @(155.9500 mm, 91.7500 mm): Pad 39 [/1V1] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(152.9000 mm, 94.0000 mm): Track [/1V1] on F.Cu, length 2.1438 mm
-    @(155.5500 mm, 98.6500 mm): Pad 6 [/1V1] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(159.8000 mm, 95.2000 mm): Pad 23 [/1V1] of U1 on F.Cu
-    @(161.6100 mm, 90.9500 mm): Track [/1V1] on F.Cu, length 0.3253 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(152.9000 mm, 93.6000 mm): Pad 49 [/3V3] of U1 on F.Cu
-    @(153.5500 mm, 91.7500 mm): Pad 45 [/3V3] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(152.9000 mm, 95.2000 mm): Track [/3V3] on F.Cu, length 0.5700 mm
-    @(152.9000 mm, 93.6000 mm): Pad 49 [/3V3] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(153.5500 mm, 91.7500 mm): Pad 45 [/3V3] of U1 on F.Cu
-    @(153.9500 mm, 91.7500 mm): Pad 44 [/3V3] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(153.9500 mm, 91.7500 mm): Pad 44 [/3V3] of U1 on F.Cu
-    @(156.3500 mm, 91.7500 mm): Pad 38 [/3V3] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(157.5500 mm, 98.6500 mm): Pad 11 [/3V3] of U1 on F.Cu
-    @(153.5500 mm, 98.6500 mm): Track [/3V3] on F.Cu, length 0.6000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(159.8000 mm, 96.4000 mm): Pad 20 [/3V3] of U1 on F.Cu
-    @(157.5500 mm, 98.6500 mm): Pad 11 [/3V3] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(164.3000 mm, 92.7600 mm): Track [/3V3] on F.Cu, length 0.2828 mm
-    @(164.5850 mm, 94.4150 mm): Track [/3V3] on F.Cu, length 1.5344 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.3900 mm, 89.9300 mm): PTH pad SH [/SHIELD_GND_TYPE_C] of J3
-    @(138.3900 mm, 98.5700 mm): PTH pad SH [/SHIELD_GND_TYPE_C] of J3
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.3900 mm, 98.5700 mm): PTH pad SH [/SHIELD_GND_TYPE_C] of J3
-    @(142.5700 mm, 98.5700 mm): PTH pad SH [/SHIELD_GND_TYPE_C] of J3
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.5700 mm, 89.9300 mm): PTH pad SH [/SHIELD_GND_TYPE_C] of J3
-    @(138.3900 mm, 89.9300 mm): PTH pad SH [/SHIELD_GND_TYPE_C] of J3
+** Found 0 unconnected pads **
 
 ** Found 0 Footprint errors **
 
