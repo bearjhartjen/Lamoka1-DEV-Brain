@@ -83,12 +83,15 @@ def check_workflow() -> None:
     )
 
     steps = "\n".join(str(step.get("run") or "") for step in board.get("steps") or [])
+    hook_path = ROOT / ".githooks" / "pre-commit"
+    hook_text = hook_path.read_text(encoding="utf-8") if hook_path.exists() else ""
+    updater_path = ROOT / "tools" / "update_board_artifacts.py"
+    updater_text = updater_path.read_text(encoding="utf-8") if updater_path.exists() else ""
+
     for command, name in (
         ("kicad-cli sch erc", "ERC"),
         ("kicad-cli pcb drc", "DRC"),
-        ("kicad-cli sch export pdf", "the schematic render"),
-        ("tools/render_3d.py", "the 3D renders"),
-        ("generate_interactive_bom.py", "the iBOM"),
+        ("tools/update_board_artifacts.py", "the board artifact generator"),
         ("git push origin", "the artifact commit on a push"),
     ):
         case(f"the workflow runs {name}", command in steps, command)
@@ -97,9 +100,13 @@ def check_workflow() -> None:
         "a stale pull request fails instead of pushing",
         "Generated board files are stale" in steps,
     )
+    workflow_text = WORKFLOW.read_text(encoding="utf-8")
     case(
-        "the workflow verifies the in-repo 3D models before rendering",
-        "components/3dmodels" in steps and "NOTDISTRIBUTE" not in steps,
+        "the workflow links the local-only 3D models before rendering",
+        "Link local 3D models" in workflow_text
+        and "components/3dmodels" in steps
+        and "Flamingo&Cactus/Lamoka1-project" in steps
+        and "ln -s" in steps,
     )
     case(
         "ERC and DRC gate on the baseline (fail only on new errors)",
@@ -108,7 +115,7 @@ def check_workflow() -> None:
     )
     case(
         "a failed check still runs the renders",
-        "success() || failure()" in str(board.get("steps") or ""),
+        "success() || failure()" in str(board.get("steps") or []),
     )
     case(
         "fork pull requests still get the hosted render check",
@@ -143,9 +150,7 @@ def check_workflow() -> None:
     for needle, name in (
         ("kicad-cli sch erc", "ERC"),
         ("kicad-cli pcb drc", "DRC"),
-        ("kicad-cli sch export pdf", "the schematic render"),
-        ("tools/render_3d.py", "the 3D renders"),
-        ("generate_interactive_bom.py", "the iBOM"),
+        ("tools/update_board_artifacts.py", "the artifact generator"),
     ):
         step = next((s for s in board.get("steps") or [] if needle in str(s.get("run") or "")), {})
         case(
@@ -153,12 +158,20 @@ def check_workflow() -> None:
             "steps.board_changes.outputs.relevant != 'false'" in str(step.get("if") or ""),
             str(step.get("if") or ""),
         )
-    sch = next(
-        (s for s in board.get("steps") or [] if "kicad-cli sch export pdf" in str(s.get("run") or "")), {}
+    case(
+        "the artifact generator produces Images, PDF and iBOM deterministically",
+        updater_path.exists()
+        and "render_3d.py" in updater_text
+        and '"export", "pdf"' in updater_text
+        and "generate_interactive_bom.py" in updater_text
+        and "PDF_FIXED_DATE" in updater_text
+        and "FIXED_MTIME" in updater_text
+        and "LAMOKA_BOARD_PCB" in updater_text,
     )
     case(
-        "the schematic diff cannot keep a stale PDF",
-        "git diff --quiet" in str(sch.get("run") or ""),
+        "the local pre-commit hook checks the staged tree and stages all artifacts",
+        "--staged --checks" in hook_text
+        and 'git add -A -- Images Build "HARDWARE/Kicad files/BOM/Lamoka1-DEV-Brain.html"' in hook_text,
     )
     commit = next(
         (s for s in board.get("steps") or [] if "git add -- Images" in str(s.get("run") or "")), {}
@@ -167,13 +180,9 @@ def check_workflow() -> None:
         "the artifact commit step never skips",
         "board_changes" not in str(commit.get("if") or ""),
     )
-    ibom = next(
-        (s for s in board.get("steps") or [] if "generate_interactive_bom.py" in str(s.get("run") or "")), {}
-    )
-    ibom_run = str(ibom.get("run") or "")
     case(
-        "the iBOM clone is cached on the runner and verified against the pin",
-        "IBOM_PIN" in str(doc.get("env") or {}) and "$HOME/.cache" in ibom_run and "rev-parse HEAD" in ibom_run,
+        "the iBOM clone is cached and verified against the pin",
+        "IBOM_PIN" in updater_text and ".cache" in updater_text and "rev-parse" in updater_text,
     )
 
 

@@ -14,6 +14,12 @@
 # (design) + C++ (firmware). See github-linguist/linguist docs/overrides.md.
 # ---------------------------------------------------------------------------
 
+# --- Text normalization: LF in the repo and in the working tree ------------
+# Without this a Windows clone (core.autocrlf) can rewrite a whole
+# .kicad_pcb/.kicad_sch to CRLF and produce a whole-file churn diff.
+# Binary assets below override this with the `binary` macro.
+* text=auto eol=lf
+
 # --- Hardware design source: make the KiCad files count ---
 *.kicad_sch linguist-detectable
 *.kicad_pcb linguist-detectable
@@ -30,6 +36,7 @@
 *.ino linguist-language=C++
 
 # --- Tooling: the render and CI scripts under tools/ (Python). ---
+*.py linguist-language=Python
 
 # --- Generated output: keep the chart on source, not exports ---
 
@@ -51,3 +58,22 @@
 
 # KiCad session lock files (per-session state, never source)
 *.lck linguist-generated=true
+
+# --- Binary assets: never text-normalize, text-diff or line-merge ----------
+# `binary` is Git's built-in macro for -text -diff -merge (U-till uses -text;
+# the diff/merge half matters here because STEP/OBJ/WRL are ASCII exports:
+# with -text alone Git still shows them as multi-thousand-line text diffs
+# and tries to line-merge them). Covers vendor 3D models, rendered images
+# and GIFs, schematic PDF, gerber zip, UF2 firmware, and Excel fab exports.
+*.step binary
+*.stp  binary
+*.obj  binary
+*.wrl  binary
+*.png  binary
+*.webp binary
+*.gif  binary
+*.pdf  binary
+*.zip  binary
+*.uf2  binary
+*.xls  binary
+*.xlsx binary
