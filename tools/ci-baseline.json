@@ -4,31 +4,6 @@
     "errors": []
   },
   "drc": {
-    "errors": [
-      "error|unconnected|/3V3",
-      "error|unconnected|/5V",
-      "error|unconnected|/BTN",
-      "error|unconnected|/GPIO1",
-      "error|unconnected|/GPIO10",
-      "error|unconnected|/GPIO2",
-      "error|unconnected|/GPIO3",
-      "error|unconnected|/GPIO4",
-      "error|unconnected|/GPIO5",
-      "error|unconnected|/GPIO6",
-      "error|unconnected|/GPIO7",
-      "error|unconnected|/GPIO8",
-      "error|unconnected|/GPIO9",
-      "error|unconnected|/LED_D5_DOUT",
-      "error|unconnected|/LED_DATA_3V3",
-      "error|unconnected|/LED_DATA_5V_BUF",
-      "error|unconnected|/LED_DATA_IN",
-      "error|unconnected|/QSPI_SS_N",
-      "error|unconnected|/SHIELD_GND_TYPE_C",
-      "error|unconnected|/USB_CC1",
-      "error|unconnected|/USB_CC2",
-      "error|unconnected|/USB_CONN_DM",
-      "error|unconnected|/USB_CONN_DP",
-      "error|unconnected|/VREG_GND"
-    ]
+    "errors": []
   }
 }

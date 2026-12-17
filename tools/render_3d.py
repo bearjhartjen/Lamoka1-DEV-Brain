@@ -35,7 +35,12 @@ from PIL import Image, ImageChops
 
 # --- paths (repo-relative; the hook runs from the repo root) ----------------
 REPO = Path(__file__).resolve().parent.parent
-BOARD = REPO / "HARDWARE" / "Kicad files" / "Lamoka1-DEV-board.kicad_pcb"
+BOARD = Path(
+    os.environ.get(
+        "LAMOKA_BOARD_PCB",
+        str(REPO / "HARDWARE" / "Kicad files" / "Lamoka1-DEV-board.kicad_pcb"),
+    )
+).resolve()
 IMAGES = REPO / "Images"
 TOP = IMAGES / "lamoka1-dev-brain-render-top.png"
 BOTTOM = IMAGES / "lamoka1-dev-brain-render-bottom.png"
@@ -66,7 +71,7 @@ ROTATE_PAD = 10              # pixels of margin around the union of the frames
 # Pixels whose strongest channel differs by <= DIFF_FLOOR are ignored as
 # render noise. A change below MIN_CHANGED pixels is not visible to a human.
 DIFF_FLOOR = 12
-MIN_CHANGED = 600          # ~0.05 % of a 1080 x 1080 image
+MIN_CHANGED = 50           # ignore sampling noise (~10 px), catch small real edits
 
 
 def dims(ratio: tuple[int, int]) -> tuple[int, int]:
@@ -264,8 +269,10 @@ def check_readme_images() -> list[str]:
 def missing_models() -> list[str]:
     """3D models the board refers to but cannot find on this machine.
 
-    A render with models missing silently produces a bare-board picture, so
-    refuse to write anything instead of committing a degraded image.
+    The 3D models are intentionally local-only (not committed to the repo), so
+    a fresh clone or a checkout without the local model folder has no models.
+    A render with models missing would silently produce a bare-board picture,
+    so refuse to write anything instead of committing a degraded image.
     """
     text = BOARD.read_text(encoding="utf-8", errors="replace")
     refs = re.findall(r'\(model "([^"]+)"', text)
@@ -306,9 +313,11 @@ def main() -> int:
     missing = missing_models()
     if missing:
         sys.stderr.write(
-            f"render_3d: {len(missing)} 3D model(s) missing; refusing to render.\n"
+            f"render_3d: {len(missing)} local 3D model(s) missing; refusing to render.\n"
             + "".join(f"  {m}\n" for m in missing[:10])
-            + "  Rendering now would replace good images with a bare board.\n"
+            + "  Put the models in HARDWARE/Kicad files/components/3dmodels\n"
+            + "  (generate them with tools/make_*.py) — rendering now would\n"
+            + "  replace good images with a bare board.\n"
         )
         return 2
 

@@ -216,12 +216,10 @@ Kicad files/**/*.3mf
 # END LAMOKA KICAD PRIVATE FILES
 
 
-# Project-local libraries and 3D models are tracked so a fresh clone works
-# anywhere: sym/fp-lib-table point at ${KIPRJMOD}/libraries/..., and every
-# footprint model resolves to ${KIPRJMOD}/components/3dmodels/...
-HARDWARE/Kicad files/components/*
-!HARDWARE/Kicad files/components/3dmodels/
-!HARDWARE/Kicad files/components/3dmodels/**
+# Project-local symbol/footprint libraries are tracked so a fresh clone works
+# for ERC/DRC; 3D models (STEP/VRML) are built locally by tools/make_* (or
+# kept in this folder) and are deliberately NOT committed to this repository.
+HARDWARE/Kicad files/components/
 HARDWARE/Kicad files/*.kicad_sym
 HARDWARE/Kicad files/*.kicad_mod
 HARDWARE/Kicad files/*.pretty/
