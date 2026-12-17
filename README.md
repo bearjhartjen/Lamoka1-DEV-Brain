@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://github.com/bearjhartjen/Lamoka1-DEV-Brain">
+<a href="https://github.com/flamingoandcactus/Lamoka1-DEV-Brain">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-dev-brain-header-dark.svg">
 <img alt="Lamoka1-DEV-Brain" src="Images/lamoka1-dev-brain-header-light.svg" width="928">
@@ -44,7 +44,7 @@ We have released an [ordering guide](https://flamingoandcactus.com/lamoka1-dev-b
 
 ## Bill of materials
 
-To view our full list of components for the Lamoka1-DEV-Brain-R1 unit, check out our [CSV file](HARDWARE/Kicad%20files/Lamoka1-DEV-board.csv), or the [interactive BOM](https://htmlpreview.github.io/?https://raw.githubusercontent.com/bearjhartjen/Lamoka1-DEV-Brain/master/HARDWARE/Kicad%20files/BOM/Lamoka1-DEV-Brain.html)
+To view our full list of components for the Lamoka1-DEV-Brain-R1 unit, check out our [CSV file](HARDWARE/Kicad%20files/Lamoka1-DEV-board.csv), or the [interactive BOM](https://htmlpreview.github.io/?https://raw.githubusercontent.com/flamingoandcactus/Lamoka1-DEV-Brain/master/HARDWARE/Kicad%20files/BOM/Lamoka1-DEV-Brain.html)
 
 
 
@@ -97,7 +97,7 @@ This repository is managed by Flamingo & Cactus group, an organization dedicated
 
 <div align="center">
 
-[![RepoGrade report](https://img.shields.io/badge/RepoGrade-report-blue.svg)](https://repo-grade.com/report/bearjhartjen/Lamoka1-DEV-Brain)
+[![RepoGrade report](https://img.shields.io/badge/RepoGrade-report-blue.svg)](https://repo-grade.com/report/flamingoandcactus/Lamoka1-DEV-Brain)
 
 </div>
 
