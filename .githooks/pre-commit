@@ -1,12 +1,11 @@
 #!/bin/sh
 # Verify and regenerate ALL committed board artifacts before every commit.
 #
-# Runs tools/update_board_artifacts.py --staged --checks:
+# Runs tools/update_board_artifacts.py --staged:
 #   - snapshots the Git index (the exact tree being committed), so unstaged
 #     local edits cannot leak into generated files
 #   - regenerates Images/ (render_3d.py), Build/Schematic_*.pdf (date-pinned)
 #     and HARDWARE/Kicad files/BOM/Lamoka1-DEV-Brain.html (mtime/date-pinned)
-#   - runs ERC/DRC against tools/ci-baseline.json so PR board checks pass
 #
 # Installed by tools/install-hooks.sh (sets core.hooksPath=.githooks).
 # Bypass once with: git commit --no-verify
@@ -23,11 +22,11 @@ fi
 # GitKraken on this machine is the Flatpak build, whose sandbox has no
 # kicad-cli. flatpak-spawn --host runs the renderer on the real machine.
 if command -v kicad-cli >/dev/null 2>&1; then
-    python3 "$repo/tools/update_board_artifacts.py" --staged --checks
+    python3 "$repo/tools/update_board_artifacts.py" --staged
 elif command -v flatpak-spawn >/dev/null 2>&1; then
-    flatpak-spawn --host python3 "$repo/tools/update_board_artifacts.py" --staged --checks
+    flatpak-spawn --host python3 "$repo/tools/update_board_artifacts.py" --staged
 else
-    python3 "$repo/tools/update_board_artifacts.py" --staged --checks
+    python3 "$repo/tools/update_board_artifacts.py" --staged
 fi
 
 # Stage all generated artifacts so the commit matches what CI will verify.

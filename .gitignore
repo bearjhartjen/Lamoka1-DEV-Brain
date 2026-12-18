@@ -18,6 +18,7 @@ fp-info-cache
 sym-lib-cache
 *.kicad_sch.lock
 *.kicad_pcb.lock
+*.lck
 *.Kicad_pro.Ick
 
 ################################
@@ -53,6 +54,7 @@ sym-lib-cache
 # Texas Instruments restricted files
 # → Users should download directly from ti.com under their terms
 *.xlsx
+*.xls
 *.xlsm
 *.docx
 ImportGuide*.html
@@ -213,18 +215,20 @@ Kicad files/**/*.wrl
 Kicad files/**/*.obj
 Kicad files/**/*.stl
 Kicad files/**/*.3mf
+HARDWARE/Mechanical/**/*.obj
+HARDWARE/Mechanical/**/*.stl
+HARDWARE/Mechanical/**/*.step
+HARDWARE/Mechanical/**/*.stp
+HARDWARE/Mechanical/**/*.3mf
 # END LAMOKA KICAD PRIVATE FILES
 
 
 # Project-local symbol/footprint libraries are tracked so a fresh clone works
-# for ERC/DRC; 3D models (STEP/VRML) are built locally by tools/make_* (or
-# kept in this folder) and are deliberately NOT committed to this repository.
+# for viewing the board; 3D models (STEP/VRML) are built locally by tools/make_*
+# (or kept in this folder) and are deliberately NOT committed to this repository.
 HARDWARE/Kicad files/components/
 HARDWARE/Kicad files/*.kicad_sym
 HARDWARE/Kicad files/*.kicad_mod
 HARDWARE/Kicad files/*.pretty/
 HARDWARE/Kicad files/libraries/**/*.step
 HARDWARE/Kicad files/libraries/**/*.stp
-
-# CI gate report (beehest); never commit it
-reports/

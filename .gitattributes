@@ -43,7 +43,7 @@
 # Interactive BOMs are generated HTML — without this GitHub labels the repo "HTML"
 *.html linguist-generated=true
 
-# Manufacturing output (Gerbers, drill, job files, ERC/DRC reports)
+# Manufacturing output (Gerbers, drill, job files)
 *.gbr linguist-generated=true
 *.gbrjob linguist-generated=true
 *.drl linguist-generated=true

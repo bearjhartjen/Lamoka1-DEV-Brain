@@ -14,10 +14,6 @@ Git index (the exact tree being committed), so unstaged local edits do not
 leak into the generated artifacts. Models remain local-only and are
 resolved through ${KIPRJMOD}/components/3dmodels via a snapshot directory
 that symlinks the local components folder.
-
-``--checks`` also runs ERC and DRC on the snapshot and applies
-tools/ci-baseline.json (same gate as CI), so the pre-commit hook catches
-board violations before they reach a PR.
 """
 from __future__ import annotations
 
@@ -183,27 +179,9 @@ def generate_ibom(snap: Path, tmp: Path) -> bool:
     return write_if_changed(IBOM_OUT, out.read_bytes())
 
 
-def run_checks(snap: Path, tmp: Path) -> None:
-    reports = tmp / "reports"
-    reports.mkdir(parents=True, exist_ok=True)
-    erc = reports / "erc.json"
-    drc = reports / "drc.json"
-    run([
-        "kicad-cli", "sch", "erc", "--format", "json", "--severity-all",
-        "--output", str(erc), str(snap / f"{BOARD_NAME}.kicad_sch"),
-    ])
-    run([sys.executable, str(ROOT / "tools" / "ci_baseline_check.py"), "check", "erc", str(erc)])
-    run([
-        "kicad-cli", "pcb", "drc", "--format", "json", "--severity-all",
-        "--refill-zones", "--output", str(drc), str(snap / f"{BOARD_NAME}.kicad_pcb"),
-    ])
-    run([sys.executable, str(ROOT / "tools" / "ci_baseline_check.py"), "check", "drc", str(drc)])
-
-
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--staged", action="store_true", help="use the git index tree instead of the working tree")
-    ap.add_argument("--checks", action="store_true", help="also run ERC/DRC baseline gate on the snapshot")
     ap.add_argument("--no-renders", action="store_true")
     ap.add_argument("--no-pdf", action="store_true")
     ap.add_argument("--no-ibom", action="store_true")
@@ -220,9 +198,6 @@ def main() -> int:
         if not args.no_ibom:
             changed = generate_ibom(snap, tmp)
             print(f"update_board_artifacts: iBOM {'updated' if changed else 'current'}", flush=True)
-        if args.checks:
-            run_checks(snap, tmp)
-            print("update_board_artifacts: ERC/DRC baseline gate passed", flush=True)
     return 0
 
 

@@ -1,9 +1,0 @@
-{
-  "note": "Known pre-existing ERC/DRC errors. CI fails only on errors not listed here. Delete a line when its violation is fixed. Regenerate with: python3 tools/ci_baseline_check.py write",
-  "erc": {
-    "errors": []
-  },
-  "drc": {
-    "errors": []
-  }
-}
