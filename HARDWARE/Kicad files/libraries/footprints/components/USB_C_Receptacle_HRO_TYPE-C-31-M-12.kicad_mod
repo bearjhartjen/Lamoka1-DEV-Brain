@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "USB Type-C receptacle for USB 2.0 and PD, http://www.krhro.com/uploads/soft/180320/1-1P320120243.pdf")
+	(descr "USB Type-C receptacle for USB 2.0 and PD, http://www.krhro.com/uploads/soft/180320/1-1P320120243.pdf -- geometry from the KiCad libraries, CC BY-SA 4.0 (kicad.org/libraries/license/)")
 	(tags "usb usb-c 2.0 pd")
 	(property "Reference" "REF**"
 		(at 0 -5.645 0)
@@ -358,7 +358,7 @@
 		(remove_unused_layers no)
 		(uuid "e783dde5-f762-4528-9b55-9220820b0b1c")
 	)
-	(model "${KIPRJMOD}/components/3dmodels/USB-C_SMD-TYPE-C-31-M-12_1.step"
+	(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step"
 		(offset
 			(xyz 0 0 0)
 		)

@@ -7,10 +7,12 @@ Run by .githooks/pre-commit, but safe to run by hand:
     python3 tools/render_3d.py --force  # always re-render
     python3 tools/render_3d.py --check  # report what would happen, render nothing
 
-Rule: the top view is the gate. If a fresh top-view render is visually
-identical to the committed one, nothing is written. Otherwise all three
-views are re-rendered and replaced in place, and the rotating turntable GIF
-frames are rendered too (one frame per step around the board).
+Rule: the top and bottom views are the gate. If fresh top-view and
+bottom-view renders are visually identical to the committed ones, nothing is
+written. Otherwise all three views are re-rendered and replaced in place, and
+the rotating turntable GIF frames are rendered too (one frame per step around
+the board). Checking both faces means a bottom-layer-only board edit cannot
+leave a stale bottom render behind.
 
 The gate always runs. A clean git checkout is not proof that the committed
 renders are current: the board can be committed without them, which is
@@ -277,10 +279,11 @@ def missing_models() -> list[str]:
     text = BOARD.read_text(encoding="utf-8", errors="replace")
     refs = re.findall(r'\(model "([^"]+)"', text)
     vars = {
-        "KIPRJMOD": BOARD.parent,
-        "KICAD10_3DMODEL_DIR": Path("/usr/share/kicad/3dmodels"),
-        "KICAD9_3DMODEL_DIR": Path("/usr/share/kicad/3dmodels"),
-        "KISYSMOD": Path("/usr/share/kicad/3dmodels"),
+        "KIPRJMOD": Path(os.environ.get("KIPRJMOD", str(BOARD.parent))),
+        "KICAD10_3DMODEL_DIR": Path(os.environ.get("KICAD10_3DMODEL_DIR", "/usr/share/kicad/3dmodels")),
+        "KICAD9_3DMODEL_DIR": Path(os.environ.get("KICAD9_3DMODEL_DIR", "/usr/share/kicad/3dmodels")),
+        "KICAD8_3DMODEL_DIR": Path(os.environ.get("KICAD8_3DMODEL_DIR", "/usr/share/kicad/3dmodels")),
+        "KISYSMOD": Path(os.environ.get("KISYSMOD", "/usr/share/kicad/3dmodels")),
     }
     for env, path in vars.items():
         if not path.exists():
@@ -292,8 +295,12 @@ def missing_models() -> list[str]:
             path = path.replace("${%s}" % name, str(base))
         if "$" in path:            # unknown variable: cannot verify
             missing.append(ref)
-        elif not Path(path).exists():
-            missing.append(ref)
+        else:
+            candidate = Path(path)
+            if not candidate.is_absolute():
+                candidate = BOARD.parent / candidate
+            if not candidate.exists():
+                missing.append(ref)
     return sorted(missing)
 
 
@@ -324,22 +331,29 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="lamoka1-render-") as tmp:
         tmpdir = Path(tmp)
         new_top = tmpdir / "top.png"
+        new_bottom = tmpdir / "bottom.png"
         print("render_3d: rendering top view (change gate)...", flush=True)
         render(new_top, "top", None)
+        print("render_3d: rendering bottom view (change gate)...", flush=True)
+        render(new_bottom, "bottom", None)
 
-        stale = args.force or not TOP.exists() or changed(TOP, new_top)
+        stale = (
+            args.force
+            or not TOP.exists()
+            or not BOTTOM.exists()
+            or changed(TOP, new_top)
+            or changed(BOTTOM, new_bottom)
+        )
         if not stale:
-            print("render_3d: top view unchanged, keeping existing renders.")
+            print("render_3d: top and bottom views unchanged, keeping existing renders.")
             return 0
 
         if args.check:
-            print("render_3d: top view CHANGED (would re-render all three).")
+            print("render_3d: top or bottom view CHANGED (would re-render all three).")
             return 0
 
-        print("render_3d: visible change, rendering bottom + iso...", flush=True)
-        new_bottom = tmpdir / "bottom.png"
+        print("render_3d: visible change, rendering iso + rotation...", flush=True)
         new_iso = tmpdir / "iso.png"
-        render(new_bottom, "bottom", None)
         render(new_iso, None, ROTATE_ISO)
         print("render_3d: rendering rotation frames...", flush=True)
         build_rotation_gif(render_rotation(tmpdir))

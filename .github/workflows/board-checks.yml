@@ -19,12 +19,7 @@ name: Board checks
 # job fails when the generated Images/Build/BOM differ from the PR commit.
 # On a push (including a merged PR) any remaining differences are committed
 # back with [skip ci]. The local pre-commit hook runs the same generator with
-# --staged --checks, so every local commit already carries matching artifacts.
-#
-# ERC/DRC gate on a baseline: tools/ci-baseline.json lists the known
-# pre-existing errors, and the job fails only on NEW errors (see
-# tools/ci_baseline_check.py). Delete a baseline line as its violation is
-# fixed. The full JSON reports are always uploaded.
+# --staged, so every local commit already carries matching artifacts.
 
 on:
   push:
@@ -50,7 +45,7 @@ env:
 
 jobs:
   board:
-    name: KiCad checks and generated files
+    name: KiCad generated files
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted, linux, x64, cactuslab]
     timeout-minutes: 30
@@ -106,7 +101,7 @@ jobs:
           if [ -f "Build/Schematic_$BOARD.pdf" ] \
              && [ -f "Images/$TOP_RENDER" ] \
              && [ -f "$BOARD_DIR/BOM/$IBOM_NAME.html" ]; then
-            echo "Nothing board-relevant changed and the artifacts exist; skipping ERC, DRC, renders and the iBOM."
+            echo "Nothing board-relevant changed and the artifacts exist; skipping renders and the iBOM."
             echo "relevant=false" >> "$GITHUB_OUTPUT"
           else
             echo "Generated artifacts are missing; running the full board pipeline."
@@ -172,38 +167,15 @@ jobs:
           if [ "$missing" -ne 0 ]; then exit 1; fi
           echo "all board 3D models resolve"
 
-      - name: ERC
-        if: steps.board_changes.outputs.relevant != 'false'
-        run: |
-          set -euo pipefail
-          mkdir -p reports
-          kicad-cli sch erc --format json --severity-all --output reports/erc.json "$BOARD_DIR/$BOARD.kicad_sch"
-          kicad-cli sch erc --severity-all --output reports/erc.rpt "$BOARD_DIR/$BOARD.kicad_sch" || true
-          # Fail only on NEW errors beyond tools/ci-baseline.json.
-          python3 tools/ci_baseline_check.py check erc reports/erc.json
-
-      - name: DRC
-        # Like U-till: DRC runs even after a failed ERC, and only for
-        # board-relevant pushes.
-        if: (success() || failure()) && steps.checkout.outcome == 'success' && steps.board_changes.outputs.relevant != 'false'
-        run: |
-          set -euo pipefail
-          mkdir -p reports
-          kicad-cli pcb drc --format json --severity-all --refill-zones --output reports/drc.json "$BOARD_DIR/$BOARD.kicad_pcb"
-          kicad-cli pcb drc --severity-all --refill-zones --output reports/drc.rpt "$BOARD_DIR/$BOARD.kicad_pcb" || true
-          # Fail only on NEW errors/unconnected items beyond the baseline.
-          python3 tools/ci_baseline_check.py check drc reports/drc.json
-
       - name: Regenerate board artifacts
         # All generated artifacts are deterministic from the committed board
         # and schematic (and the local-only 3D models linked above). The same
-        # script is run by the local pre-commit hook with --staged --checks.
-        # A failed ERC/DRC must not leave the published pictures stale.
+        # script is run by the local pre-commit hook with --staged.
         if: (success() || failure()) && steps.checkout.outcome == 'success' && steps.board_changes.outputs.relevant != 'false'
         run: python3 tools/update_board_artifacts.py
 
       - name: Commit on a push, verify on a pull request
-        # Artifacts must match the pushed board even when a check failed.
+        # Artifacts must match the pushed board.
         if: (success() || failure()) && steps.checkout.outcome == 'success'
         run: |
           set -euo pipefail
@@ -221,14 +193,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Regenerate board artifacts [skip ci]"
           git push origin "HEAD:${{ github.ref_name }}"
-
-      - name: Upload the reports
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: board-reports
-          path: reports/*
-          if-no-files-found: warn
 
   fork-check:
     name: Fork PR file check

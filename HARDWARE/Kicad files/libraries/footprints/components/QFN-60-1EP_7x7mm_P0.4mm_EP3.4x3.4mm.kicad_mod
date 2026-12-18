@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "QFN, 60 Pin (https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf)")
+	(descr "QFN, 60 Pin (https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf) -- geometry from the KiCad libraries, CC BY-SA 4.0 (kicad.org/libraries/license/)")
 	(tags "QFN NoLead")
 	(property "Reference" "U1"
 		(at -4.84 0.03 270)
